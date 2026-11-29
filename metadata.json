@@ -1,0 +1,8 @@
+{
+  "name": "VietinBank Support Hub - Tra cứu & Xử lý lỗi iPay & eFAST",
+  "description": "Cổng tra cứu nhanh lỗi thường gặp, bảng mã lỗi kỹ thuật, kịch bản tư vấn khách hàng và quy trình xử lý nghiệp vụ VietinBank iPay & eFAST dành cho cán bộ VietinBank.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

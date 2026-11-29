@@ -1,0 +1,719 @@
+{
+  "appMeta": {
+    "brandName": "VietinBank Support Hub",
+    "officialWebsite": "https://www.vietinbank.vn/",
+    "hotline": "1900 558 868",
+    "disclaimer": "Tài liệu phục vụ hướng dẫn xử lý ban đầu tại Quầy, Tín dụng và Tổng đài. Không thay thế quy trình tra soát nghiệp vụ chính thức; các trường hợp liên quan số dư, trích tiền hoặc giao dịch treo cần thực hiện tra soát theo quy định hiện hành."
+  },
+  "roles": [
+    { "id": "all", "label": "Tất cả bộ phận" },
+    { "id": "gdv", "label": "Giao dịch viên / Quầy" },
+    { "id": "tindung", "label": "Tín dụng / Giải ngân" },
+    { "id": "hotro", "label": "Hỗ trợ / Tổng đài" },
+    { "id": "efast", "label": "KHDN / eFAST" }
+  ],
+  "channels": [
+    { "id": "all", "label": "Tất cả nghiệp vụ" },
+    { "id": "ipay-login", "label": "Đăng nhập & Soft OTP" },
+    { "id": "ekyc-sth", "label": "eKYC & Sinh trắc học" },
+    { "id": "shield", "label": "VietinBank Shield" },
+    { "id": "tiet-kiem-vay", "label": "Tiết kiệm & Vay online" },
+    { "id": "chuyen-tien-phi", "label": "Chuyển tiền, Thuế & Phí" },
+    { "id": "efast", "label": "VietinBank eFAST" },
+    { "id": "vbi-digigold", "label": "VBI & digiGOLD" }
+  ],
+  "errorCases": [
+    {
+      "id": "ipay-promo-rate-99",
+      "code": "(B)(account-service)(99)",
+      "title": "Lỗi mã ưu đãi khi gửi tiết kiệm online",
+      "channel": "tiet-kiem-vay",
+      "channelLabel": "Tiết kiệm & Vay online",
+      "roles": ["gdv", "hotro"],
+      "resolutionLevel": "customer",
+      "resolutionLabel": "Kiểm tra điều kiện mã",
+      "errorMessage": "Lãi suất sau khi áp dụng Mã ưu đãi vượt quá lãi suất quy định của Ngân hàng Nhà nước/VietinBank. Quý khách vui lòng liên hệ Chi nhánh/PGD cấp Mã ưu đãi để được hỗ trợ. (B)(account-service)(99)",
+      "reality": "Mã ưu đãi khách hàng nhập hoặc được áp dụng làm cho mức lãi suất sau ưu đãi vượt ngưỡng cho phép theo quy định hiện hành.",
+      "rootCause": "Đây là lỗi điều kiện áp dụng mã ưu đãi/lãi suất, không phải lỗi thiết bị hay lỗi thao tác thông thường. Có thể mã ưu đãi không phù hợp kỳ hạn, số tiền gửi, đối tượng khách hàng hoặc đơn vị cấp mã.",
+      "steps": [
+        "Kiểm tra lại mã ưu đãi khách hàng đang nhập (kỳ hạn gửi, số tiền gửi tối thiểu/tối đa, thời hạn hiệu lực).",
+        "Hướng dẫn khách hàng thử bỏ mã ưu đãi và thực hiện lại giao dịch gửi tiết kiệm nếu muốn gửi ngay theo lãi suất niêm yết.",
+        "Nếu khách hàng vẫn muốn áp dụng mã ưu đãi, hướng dẫn liên hệ đúng Chi nhánh/PGD đã cấp mã để kiểm tra điều kiện áp dụng.",
+        "Chỉ thực hiện lại giao dịch sau khi đơn vị cấp mã xác nhận mã còn hiệu lực và đúng điều kiện sử dụng."
+      ],
+      "advisoryNote": "Không khẳng định lỗi hệ thống nếu chưa kiểm tra thông tin mã ưu đãi.",
+      "customerScript": "Dạ mã ưu đãi anh/chị đang nhập hiện khiến mức lãi suất sau cộng vượt ngưỡng quy định hiện hành hoặc chưa khớp điều kiện kỳ hạn/số tiền gửi. Anh/chị vui lòng bỏ mã ưu đãi để gửi theo lãi suất niêm yết, hoặc liên hệ đúng Chi nhánh/PGD đã cấp mã để kiểm tra lại điều kiện áp dụng trước khi thao tác lại giúp em ạ.",
+      "systems": ["VietinBank iPay", "TPSS"],
+      "escalationContact": "CN/PGD cấp mã ưu đãi · Tổng đài 1900 558 868",
+      "referenceDoc": "Tổng hợp lỗi iPay · Mục 3.1"
+    },
+    {
+      "id": "shield-unsafe-device",
+      "code": "MBS008 / MDS_ERROR / 91823",
+      "title": "Lỗi bảo mật thiết bị không an toàn – VietinBank Shield",
+      "channel": "shield",
+      "channelLabel": "VietinBank Shield",
+      "roles": ["gdv", "hotro"],
+      "resolutionLevel": "counter",
+      "resolutionLabel": "Kiểm tra Bankadmin / Thiết bị",
+      "errorMessage": "Giao dịch bị CHẶN do hệ thống VietinBank Shield phát hiện thiết bị đang sử dụng có dấu hiệu không an toàn... (MBS008) (B)(transfer-napas-service) (MDS_ERROR) / Mã 91823",
+      "reality": "Hệ thống an toàn giao dịch đánh giá thiết bị của khách hàng có rủi ro, nên tạm chặn giao dịch trong 3 giờ hoặc yêu cầu xác minh.",
+      "rootCause": "Thiết bị jailbreak/root, cài app iPay từ nguồn không chính thức, có ứng dụng độc hại/can thiệp hệ thống (Accessibility/Auto Clicker/VPN lạ/clone app), hệ điều hành cũ, hoặc sửa chữa phần cứng bất thường (ví dụ iPhone báo không xác minh được pin Apple chính hãng).",
+      "steps": [
+        "Cán bộ vào Bankadmin -> Cá nhân -> Thông tin khách hàng -> Vấn tin/Mở khóa chặn giao dịch VietinBank Shield, nhập CIF hoặc Username để xem Thời gian chặn, Thời gian dự kiến bỏ chặn (thường 3h) và cột Mô tả lỗi thiết bị.",
+        "Nếu cột Mô tả hiện appName=<Tên app> (MBS002): hướng dẫn khách hàng tìm và gỡ ngay ứng dụng độc hại/lạ đó trên điện thoại.",
+        "Hướng dẫn khách sao lưu dữ liệu, cập nhật hệ điều hành mới nhất, gỡ app VietinBank iPay hiện tại và cài lại trực tiếp từ App Store hoặc Google Play.",
+        "Kiểm tra thiết bị có jailbreak/root, app clone, VPN lạ, quyền Trợ năng (Accessibility) bất thường; nếu can thiệp sâu hệ thống thì khôi phục cài đặt gốc.",
+        "Đổi mật khẩu iPay, không cung cấp User/Pass/OTP cho bất kỳ ai. Chờ khoảng 3 giờ sau khi khắc phục (hoặc đề nghị Whitelist qua Bankadmin nếu đã xác minh hợp lệ)."
+      ],
+      "advisoryNote": "Lưu ý iPhone có cảnh báo 'không thể xác minh pin Apple chính hãng' có thể bị đánh giá rủi ro phần cứng; khuyến nghị kiểm tra tại nơi sửa chữa uy tín hoặc dùng thiết bị khác. Máy Android Root bị chặn giao dịch > 5 triệu đồng; máy Hook/Emulator bị từ chối cung cấp dịch vụ.",
+      "customerScript": "Dạ thiết bị của anh/chị đang bị hệ thống an toàn VietinBank Shield tạm chặn giao dịch. Anh/chị vui lòng cập nhật hệ điều hành lên bản mới nhất, gỡ ứng dụng iPay hiện tại và cài lại từ App Store/Google Play, đồng thời kiểm tra và gỡ bỏ các ứng dụng lạ/can thiệp hệ thống (nếu có). Sau khi hoàn tất, mình đổi mật khẩu và chờ khoảng 3 giờ rồi thử lại giúp em. Nếu vẫn chưa được, anh/chị liên hệ 1900 558 868 hoặc ra CN/PGD gần nhất để được kiểm tra hỗ trợ ạ.",
+      "systems": ["Bankadmin", "VietinBank Shield", "VietinBank iPay"],
+      "escalationContact": "Bankadmin (Vấn tin/Whitelist 2 cấp) · Tổng đài 1900 558 868",
+      "referenceDoc": "Tổng hợp lỗi iPay · Mục 3.2 & Q&A Mục 15",
+      "sampleImage": "/assets/aistudio/loi_ceaffacf.jpg"
+    },
+    {
+      "id": "vbi-no-contract",
+      "code": "VBI-NO-CONTRACT",
+      "title": "Lỗi chưa có hợp đồng bảo hiểm VBI qua VietinBank",
+      "channel": "vbi-digigold",
+      "channelLabel": "VBI & digiGOLD",
+      "roles": ["gdv", "hotro"],
+      "resolutionLevel": "customer",
+      "resolutionLabel": "Kiểm tra kênh mua & tra soát VBI",
+      "errorMessage": "Quý khách chưa có hợp đồng bảo hiểm VBI tham gia qua VietinBank. Khám phá sản phẩm ngay để trải nghiệm dịch vụ.",
+      "reality": "Khách hàng truy cập mục Quản lý hợp đồng VBI trên iPay nhưng hệ thống chưa ghi nhận hợp đồng mua qua kênh VietinBank.",
+      "rootCause": "Thường là tình trạng chưa có dữ liệu hợp đồng phù hợp trên hệ thống (khách chưa mua qua kênh VietinBank hoặc hợp đồng chưa đồng bộ đúng kênh), không phải lỗi ứng dụng.",
+      "steps": [
+        "Giải thích cho khách hàng đây không phải lỗi ứng dụng iPay.",
+        "Xác nhận lại khách hàng đã thực sự tham gia hợp đồng VBI qua kênh VietinBank hay mua qua kênh khác (mua trực tiếp VBI, sàn TMĐT...).",
+        "Nếu chưa tham gia qua VietinBank thì không cần thao tác tiếp tại mục này.",
+        "Nếu khách khẳng định đã tham gia qua VietinBank: kiểm tra SĐT/CCCD đăng ký hợp đồng, tra soát giao dịch thu phí tại LSGD trên TPSS (đối với Cyber Risk xem mã HĐ), hoặc hướng dẫn khách tra cứu trên app My VBI / https://myvbi.vn/tra-cuu."
+      ],
+      "advisoryNote": "Không hứa xử lý hiển thị ngay trên app iPay khi hệ thống chưa có dữ liệu hợp đồng.",
+      "customerScript": "Dạ thông báo này cho thấy hiện hệ thống chưa ghi nhận hợp đồng bảo hiểm VBI tham gia qua VietinBank của anh/chị nên chưa xem được trong ứng dụng. Nếu anh/chị đã tham gia rồi, em đề nghị kiểm tra lại SĐT/CCCD đăng ký hoặc kiểm tra trên app My VBI / cổng https://myvbi.vn/tra-cuu để bên em hỗ trợ tra soát ạ.",
+      "systems": ["VietinBank iPay", "TPSS", "My VBI"],
+      "escalationContact": "Phòng NHS - KBL (huyenht6@vietinbank.vn) · Contact Center VBI",
+      "referenceDoc": "Tổng hợp lỗi iPay · Mục 3.3 & Q&A VBI"
+    },
+    {
+      "id": "id-mismatch-02",
+      "code": "(B)(authen-service)(02)",
+      "title": "Lỗi thông tin giấy tờ tùy thân không trùng khớp",
+      "channel": "ekyc-sth",
+      "channelLabel": "eKYC & Sinh trắc học",
+      "roles": ["gdv", "hotro"],
+      "resolutionLevel": "counter",
+      "resolutionLabel": "Cập nhật CIF tại Quầy",
+      "errorMessage": "Thông tin Giấy tờ tùy thân không trùng khớp với thông tin trên hệ thống. Quý Khách vui lòng ra Phòng giao dịch/Chi nhánh gần nhất để cập nhật lại thông tin (B)(authen-service)(02)",
+      "reality": "Dữ liệu xác thực từ CCCD gắn chip/khuôn mặt không khớp với dữ liệu định danh đang lưu trên CIF tại Core/TPSS.",
+      "rootCause": "Khách đổi từ CMND sang CCCD, sai họ tên/ngày sinh trên Core, dữ liệu CIF chưa cập nhật đủ bộ 'Loại Giấy tờ' và 'Số Giấy tờ', hoặc thông tin eKYC khác với dữ liệu lưu tại ngân hàng.",
+      "steps": [
+        "Hướng dẫn khách hàng mang CCCD gắn chip/Thẻ căn cước bản gốc còn hiệu lực đến CN/PGD gần nhất.",
+        "GDV vấn tin CIF trên TPSS, kiểm tra các trường sai lệch thường gặp: Số CMND cũ vs Số CCCD, Họ tên (có dấu/không dấu/viết hoa), Ngày sinh, SĐT, Quốc tịch.",
+        "Thực hiện quy trình cập nhật/duy trì CIF tại Quầy (cập nhật đầy đủ cả 'Loại Giấy tờ' và 'Số Giấy tờ'), trình KSV phê duyệt.",
+        "Sau khi KSV duyệt hoàn tất, hướng dẫn khách hàng đăng nhập lại ứng dụng iPay và thực hiện tiếp giao dịch."
+      ],
+      "advisoryNote": "Đây là nhóm lỗi bắt buộc cập nhật thông tin tại Quầy, không cam kết xử lý hoàn toàn qua ứng dụng hoặc điện thoại.",
+      "customerScript": "Dạ thông tin giấy tờ tùy thân của anh/chị hiện chưa khớp với dữ liệu đang lưu trên hệ thống ngân hàng (thường do chuyển từ CMND sang CCCD hoặc sai lệch họ tên/ngày sinh). Anh/chị vui lòng mang CCCD gốc đến CN/PGD VietinBank gần nhất để bên em cập nhật lại thông tin CIF giúp anh/chị giao dịch bình thường ạ.",
+      "systems": ["TPSS", "VTB Teller", "VietinBank iPay"],
+      "escalationContact": "CN/PGD gần nhất (GDV + KSV duyệt duy trì CIF)",
+      "referenceDoc": "Tổng hợp lỗi iPay · Mục 3.4 & Phụ lục 02"
+    },
+    {
+      "id": "transfer-2060-amount",
+      "code": "2060: Invalid High/Low Amount",
+      "title": "Lỗi chuyển tiền 2060 – Số tiền không hợp lệ & Hạn mức tối thiểu 10.000đ",
+      "channel": "chuyen-tien-phi",
+      "channelLabel": "Chuyển tiền, Thuế & Phí",
+      "roles": ["gdv", "hotro", "tindung"],
+      "resolutionLevel": "customer",
+      "resolutionLabel": "Kiểm tra số tiền & hạn mức",
+      "errorMessage": "2060: Invalid High/Low Amount / File không hợp lệ. Không có giao dịch hợp lệ (khi chuyển khoản < 10.000đ)",
+      "reality": "Số tiền khách hàng nhập vào giao dịch chuyển tiền không phù hợp điều kiện kiểm soát tối thiểu/tối đa của hệ thống.",
+      "rootCause": "Từ phiên bản iPay 5.5.5, hạn mức chuyển tiền tối thiểu được nâng từ 1.000đ lên 10.000đ (chuyển nội bộ VTB, liên ngân hàng, chứng khoán, gửi tiền mừng, từ thiện, chuyển theo file trên iPay Web). Hoặc số tiền vượt hạn mức/sai định dạng/bước nhảy.",
+      "steps": [
+        "Yêu cầu khách hàng thoát màn hình giao dịch và nhập lại số tiền.",
+        "Đảm bảo số tiền tối thiểu từ 10.000 VNĐ trở lên (kiểm tra từng dòng nếu chuyển theo file trên iPay Web).",
+        "Thử nhập số tiền tròn, không dùng ký tự lạ hoặc dấu thập phân bất thường.",
+        "Kiểm tra hạn mức giao dịch/hạn mức xác thực hiện hành (SMS OTP, Soft OTP, FacePay) của gói tài khoản.",
+        "Hướng dẫn khách kiểm tra Lịch sử giao dịch để tránh chuyển trùng trước khi thao tác lại hoặc gửi tra soát."
+      ],
+      "advisoryNote": "Không kết luận ngay là lỗi hệ thống trung tâm khi chưa loại trừ lỗi nhập dưới 10.000đ, sai định dạng hoặc vướng hạn mức.",
+      "customerScript": "Dạ anh/chị vui lòng kiểm tra và nhập lại số tiền chuyển giúp em (lưu ý giao dịch chuyển tiền hiện yêu cầu tối thiểu từ 10.000đ trở lên), ưu tiên nhập số tròn và kiểm tra lại hạn mức giao dịch. Nếu vẫn báo lỗi, mình kiểm tra Lịch sử giao dịch rồi báo lại để bên em tra soát thêm ạ.",
+      "systems": ["VietinBank iPay Mobile", "iPay Web"],
+      "escalationContact": "Tổng đài 1900 558 868 · CN/PGD",
+      "referenceDoc": "Tổng hợp lỗi iPay · Mục 3.5 & Q&A Mục 15"
+    },
+    {
+      "id": "no-nfc-support",
+      "code": "NFC-UNSUPPORTED",
+      "title": "Lỗi thiết bị không hỗ trợ NFC / Không đọc được chip CCCD",
+      "channel": "ekyc-sth",
+      "channelLabel": "eKYC & Sinh trắc học",
+      "roles": ["gdv", "hotro"],
+      "resolutionLevel": "counter",
+      "resolutionLabel": "Mượn thiết bị có NFC / Ra Quầy",
+      "errorMessage": "Tính năng này yêu cầu xác thực bằng CCCD gắn chip qua công nghệ NFC, tuy nhiên thiết bị hiện không hỗ trợ NFC / Sẵn sàng quét nhưng không có tín hiệu.",
+      "reality": "Điện thoại không có phần cứng NFC, NFC đang tắt, điểm tiếp xúc chưa đúng (đặc biệt iPhone 15), hoặc chip trên thẻ CCCD bị lỗi.",
+      "rootCause": "Giới hạn phần cứng thiết bị khách hàng, chưa bật NFC, chưa cập nhật iOS bản mới khiến NFC không ổn định, hoặc đặt sai vị trí ăng-ten NFC (cụm camera sau iPhone / giữa lưng Android, tháo ốp lưng dày, không để hở chip lên trên).",
+      "steps": [
+        "Kiểm tra cấu hình máy có hỗ trợ NFC hay không; nếu có, vào Cài đặt bật NFC, tháo ốp lưng dày và giữ thẻ áp sát cụm camera (iPhone) hoặc mặt lưng (Android) trong 30 giây.",
+        "Nếu dùng iPhone bản iOS cũ bị lỗi NFC không ổn định: cập nhật iOS lên phiên bản mới hơn.",
+        "Nếu máy không có NFC: hướng dẫn khách mượn điện thoại có NFC (hoặc máy di động hỗ trợ của cán bộ tại Quầy/PGD) để đăng ký Sinh trắc học chip thành công, sau đó quay lại đăng nhập iPay trên máy của khách hàng.",
+        "Nếu thử trên thiết bị khác vẫn không nhận chip: kiểm tra lại thẻ CCCD gắn chip tại cơ quan cấp ở địa phương hoặc quét định danh STH theo luồng tại Quầy qua VTB Teller."
+      ],
+      "advisoryNote": "Đây là hạn chế về thiết bị/tiếp xúc chip, không phải lỗi thao tác nhập liệu thông thường.",
+      "customerScript": "Dạ tính năng này cần điện thoại có hỗ trợ NFC để quét CCCD gắn chip. Anh/chị vui lòng bật NFC nếu máy có hỗ trợ (áp sát thẻ vào mặt lưng gần camera), hoặc dùng một thiết bị khác có NFC / ghé CN/PGD VietinBank gần nhất để cán bộ hỗ trợ quét giúp, sau đó anh/chị vẫn sử dụng bình thường trên máy của mình ạ.",
+      "systems": ["VietinBank iPay", "VTB Teller"],
+      "escalationContact": "CN/PGD gần nhất · Tổng đài 1900 558 868",
+      "referenceDoc": "Tổng hợp lỗi iPay · Mục 3.6 & Q&A Phụ lục 02"
+    },
+    {
+      "id": "disbursement-daily-limit",
+      "code": "DAILY-DISB-LIMIT",
+      "title": "Lỗi hạn mức giải ngân trong ngày đã hết",
+      "channel": "tiet-kiem-vay",
+      "channelLabel": "Tiết kiệm & Vay online",
+      "roles": ["tindung", "gdv", "hotro"],
+      "resolutionLevel": "counter",
+      "resolutionLabel": "Kiểm tra TPSS / VCOMS",
+      "errorMessage": "Hạn mức giải ngân trong ngày của Quý khách đã hết",
+      "reality": "Hệ thống ghi nhận khách hàng đã dùng hết hạn mức giải ngân trong ngày hoặc không còn hạn mức khả dụng.",
+      "rootCause": "Khách đã phát sinh giải ngân trong ngày (hoặc bấm xác nhận nhiều lần), hạn mức sản phẩm thấp hơn nhu cầu, hoặc có giao dịch đang treo/chờ hạch toán làm trừ tạm hạn mức ngày.",
+      "steps": [
+        "Hướng dẫn khách kiểm tra Lịch sử giao dịch và các khoản giải ngân đã thực hiện trong ngày.",
+        "Xác định khách có bấm xác nhận nhiều lần hoặc đã có lệnh thành công trước đó chưa.",
+        "Cán bộ Tín dụng kiểm tra trên TPSS (Dịch vụ TK vay -> Thông tin TK vay -> Xử lý GD -> Xử lý giải ngân) và Báo cáo giải ngân online từ iPay trên VCOMS.",
+        "Nếu thực sự đã dùng hết hạn mức ngày: hướng dẫn khách thực hiện lại vào ngày hôm sau.",
+        "Nếu khách chưa phát sinh giao dịch nào trong ngày mà vẫn báo lỗi: kiểm tra giao dịch treo/lỗi trên VCOMS và thực hiện tra soát."
+      ],
+      "advisoryNote": "TUYỆT ĐỐI KHÔNG hướng dẫn khách hàng gỡ/cài lại ứng dụng iPay khi gặp thông báo này. Ưu tiên kiểm tra Lịch sử giao dịch, trạng thái giải ngân và hạn mức nghiệp vụ.",
+      "customerScript": "Dạ thông báo này cho thấy hạn mức giải ngân trong ngày của anh/chị trên hệ thống đã được sử dụng hết hoặc đang bị giữ bởi một giao dịch chờ xử lý, nên chưa thể giải ngân thêm trong hôm nay. Anh/chị vui lòng kiểm tra lại Lịch sử giao dịch và thử lại vào ngày hôm sau; trường hợp anh/chị chưa phát sinh giao dịch nào mà vẫn báo lỗi, bên em sẽ kiểm tra và tra soát hạn mức ngay giúp anh/chị ạ.",
+      "systems": ["TPSS", "VCOMS", "VietinBank iPay"],
+      "escalationContact": "CB Tín dụng / QLKH · Hỗ trợ Tín dụng · 1900 558 868",
+      "referenceDoc": "Tổng hợp lỗi iPay · Mục 3.7"
+    },
+    {
+      "id": "overdraft-maxdrct-2123",
+      "code": "2123: #MAXDRCT#",
+      "title": "Hạn chế giải ngân TK thấu chi (TK thấu chi – MAXDRCT)",
+      "channel": "tiet-kiem-vay",
+      "channelLabel": "Tiết kiệm & Vay online",
+      "roles": ["tindung", "gdv", "hotro"],
+      "resolutionLevel": "counter",
+      "resolutionLabel": "CB Tín dụng kiểm tra TPSS",
+      "errorMessage": "100: General Error. 2123: Error posting transaction-Override exists:<Số tài khoản vay>#MAXDRCT#",
+      "reality": "Khách hàng chuyển tiền từ TK thanh toán (DDA) có liên kết thấu chi trên iPay thì bị hệ thống chặn giải ngân.",
+      "rootCause": "Khách hàng thanh toán trễ bị nhảy nhóm nợ, chưa khai báo mục đích sử dụng vốn theo yêu cầu, hoặc có biến động thu nhập tiềm ẩn rủi ro khiến hệ thống tự động hạn chế giải ngân đối với TK vay bảo vệ thấu chi.",
+      "steps": [
+        "Cán bộ Tín dụng đăng nhập TPSS truy vấn Thông tin nhóm nợ của khách hàng trên CIF.",
+        "Kiểm tra Số lần giải ngân tối đa & Lý do hạn chế giải ngân tại: Dịch vụ TK vay => Thông tin TK vay => Xử lý GD => Xử lý giải ngân.",
+        "Nếu khách hàng đủ điều kiện tiếp tục sử dụng sản phẩm dịch vụ, CB Tín dụng thực hiện tác nghiệp thủ công trên hệ thống để duy trì tính năng hạn chế giải ngân chi tiết theo CV 070-TGD-NHCT-BL2 và CV 9725-TGĐ-NHCT-BL2."
+      ],
+      "advisoryNote": "Cần giải thích khéo léo cho khách hàng về việc rà soát điều kiện/nhóm nợ hoặc bổ sung chứng từ mục đích sử dụng vốn với cán bộ tín dụng quản lý.",
+      "customerScript": "Dạ tài khoản liên kết hạn mức thấu chi của anh/chị hiện đang tạm hạn chế giải ngân theo cơ chế kiểm soát tự động của hệ thống. Em xin phép chuyển thông tin tới Cán bộ tín dụng quản lý khoản vay kiểm tra lại điều kiện hạn mức/nhóm nợ trên hệ thống để hỗ trợ mở lại cho anh/chị ạ.",
+      "systems": ["TPSS (CIF & Dịch vụ TK vay)"],
+      "escalationContact": "CB Tín dụng / Phòng QLKH quản lý khoản thấu chi",
+      "referenceDoc": "Q&A · Mục 10 Vay thấu chi Online"
+    },
+    {
+      "id": "online-disb-vcoms-247",
+      "code": "VCOMS-247 (C/P/CA/U/E)",
+      "title": "Lỗi & treo điện chuyển tiền 24/7 khi giải ngân Online qua iPay",
+      "channel": "tiet-kiem-vay",
+      "channelLabel": "Tiết kiệm & Vay online",
+      "roles": ["tindung", "gdv"],
+      "resolutionLevel": "itd-bss",
+      "resolutionLabel": "Xử lý theo mã C/P/CA/U/E",
+      "errorMessage": "Khách hàng giải ngân online trên iPay nhưng tiền chưa về bên thụ hưởng hoặc lỗi hồ sơ VCOMS",
+      "reality": "Điện chuyển tiền 24/7 sinh ra từ giao dịch giải ngân online đang ở một trong 5 trạng thái: C (Complete), P (Pending), CA (Cancel), U (Unknow), E (Error).",
+      "rootCause": "Phát sinh vướng mắc trong luồng hạch toán giữa TK vay chi tiết, TK GL đuôi 300, kênh thanh toán Napas 1.0 hoặc mã hồ sơ VCOMS.",
+      "steps": [
+        "CB/LĐ QHKH/HTTD vào VCOMS -> Báo cáo -> Báo cáo giải ngân online từ iPay để tra cứu trạng thái giao dịch.",
+        "Trạng thái C (Complete): Tiền đã qua cổng TT tới NH thụ hưởng nhưng chưa hạch toán -> Liên hệ KH báo bên thụ hưởng liên hệ NH thụ hưởng.",
+        "Trạng thái P (Pending): Đã chuyển qua cổng TT chưa có phản hồi -> Thực hiện theo Phụ lục 01a VB SP 61.02 đề nghị TTTT tra soát.",
+        "Trạng thái CA (Cancel) hoặc U (Unknow): Tiền vay đang treo tại GL đuôi 300 -> GDV kiểm tra bút toán GL, liên hệ KH để tiếp tục chuyển cho bên thụ hưởng hoặc thu nợ TK vay.",
+        "Trạng thái E (Error - không phát sinh dư nợ): CB QHKH kiểm tra và đóng TK vay chi tiết trên TPSS; nếu đã phát sinh mã hồ sơ trên VCOMS, gửi mail sang CNTT đính kèm bằng chứng đề nghị ITD xóa mã hồ sơ để KH lập lệnh mới."
+      ],
+      "advisoryNote": "Tuyệt đối kiểm tra kỹ có phát sinh dư nợ hay không trước khi đóng TK vay hoặc yêu cầu khách giải ngân lại để tránh giải ngân đúp.",
+      "customerScript": "Dạ lệnh giải ngân online của anh/chị đang được bộ phận Tín dụng và Hỗ trợ kiểm tra trạng thái điện chuyển tiền trên hệ thống. Bên em đang xác minh bút toán để chuyển tiếp tới người thụ hưởng hoặc hoàn tất xử lý hồ sơ giúp anh/chị trong thời gian sớm nhất ạ.",
+      "systems": ["VCOMS", "TPSS", "Napas 1.0"],
+      "escalationContact": "CB QHKH / HTTD · TTTT · CNTT (cntt@vietinbank.vn)",
+      "referenceDoc": "Q&A · Mục 20 Giải ngân online qua iPay"
+    },
+    {
+      "id": "ekyc-restriction-013-006",
+      "code": "Mã hạn chế 006, 007, 013, 015, 016, 019",
+      "title": "Tài khoản eKYC bị gắn mã hạn chế giao dịch / hoàn tiền về TK 013",
+      "channel": "ekyc-sth",
+      "channelLabel": "eKYC & Sinh trắc học",
+      "roles": ["gdv", "hotro"],
+      "resolutionLevel": "counter",
+      "resolutionLabel": "Xác thực Quầy / AML / TPSS",
+      "errorMessage": "100: General error 2123: Error posting transaction-Override exists:<STK DDA>#013# / Tài khoản bị hạn chế mã 006, 007, 015, 016, 019",
+      "reality": "Tài khoản mở qua eKYC bị gắn cờ hậu kiểm TSC (giả mạo/AML), chưa thu phí số đẹp, hoặc chưa tự động gỡ mã 019 sau khi quét C06.",
+      "rootCause": "006/007/015: Cảnh báo AML. 006/013: Nghi ngờ giả mạo (hoặc trùng CCCD). 016: Chưa thu phí số đẹp. 019: TK thuộc CIF đã gom hoặc sai nhóm đối tượng Hộ gia đình -> Cá nhân nên hệ thống không tự gỡ sau khi quét C06.",
+      "steps": [
+        "Mã 006, 007, 015 (AML): Đăng nhập hệ thống AML -> Nhận biết KH -> Tìm kiếm KH theo CMND/CCCD & Họ tên. Nếu sạch, in kết quả trình KSV ký duyệt lưu hồ sơ -> Gỡ hạn chế ghi nợ/có -> Gửi email tới cntl@vietinbank.vn / cntt@vietinbank.vn (tiêu đề: hỗ trợ gỡ cảnh báo AML đối với khách hàng eKYC iPay).",
+        "Mã 006, 013 (Nghi ngờ giả mạo): Mời KH ra Quầy KYC tăng cường, quét CKMD thủ công chuyển CIF thường, lưu bản sao GTTT vào CPM và gỡ hạn chế trên TPSS. (Chỉ gỡ khi TK mở bởi user eKYC_mobile).",
+        "Hoàn tiền về TK 013 không liên hệ được KH: Phong tỏa âm mã 74 (TRI HOAN GIAO DICH) bằng số dư khả dụng + tiền hoàn -> Gỡ 013 -> Hạch toán hoàn trả vào DDA -> Hoàn tiền KH -> Gắn lại 013 -> Gỡ phong tỏa -> Điều chỉnh GL (thực hiện tối đa trong 10 phút).",
+        "Mã 016 (Số đẹp): Hướng dẫn KH nộp tiền >= số phí vào TK thu phí được chỉ định (chờ tối đa 10 phút để hệ thống thu, quá 3 ngày hủy giữ số).",
+        "Mã 019 sau khi quét C06: Kiểm tra GTTT còn hiệu lực -> GDV gỡ thủ công mã 019 tại chức năng 'Hạn chế giao dịch' trên TPSS."
+      ],
+      "advisoryNote": "Lưu ý: Với giao dịch đến 24x7 vào TK bị hạn chế sẽ báo 'Tài khoản nhận không hợp lệ'; kênh Citad/song phương thì CN thực hiện hoàn trả về NH chuyển.",
+      "customerScript": "Dạ tài khoản mở trực tuyến của anh/chị hiện đang tạm gắn hạn chế để xác minh định danh/hoàn tất điều kiện sử dụng. Anh/chị vui lòng mang CCCD gốc ra CN/PGD VietinBank gần nhất để bên em xác thực tại quầy và mở lại đầy đủ hạn mức giao dịch ngay giúp anh/chị ạ.",
+      "systems": ["TPSS", "Hệ thống AML", "CPM"],
+      "escalationContact": "cntl@vietinbank.vn / cntt@vietinbank.vn",
+      "referenceDoc": "Q&A · Mục 3 Mở TK eKYC & KBQL Tri thức"
+    },
+    {
+      "id": "android-accessibility-decrypt",
+      "code": "decrypt request fail / Accessibility",
+      "title": "Lỗi đăng nhập Android 5.5+: Auto Clicker & Quyền Trợ năng (Accessibility)",
+      "channel": "ipay-login",
+      "channelLabel": "Đăng nhập & Soft OTP",
+      "roles": ["gdv", "hotro"],
+      "resolutionLevel": "customer",
+      "resolutionLabel": "Tắt quyền Trợ năng Android",
+      "errorMessage": "decrypt request fail: null-VerifyStringEN / Dịch vụ iPay của Quý khách đã bị khóa để đảm bảo an toàn. Vui lòng gỡ bỏ các ứng dụng cấp quyền Hỗ trợ/Accessibility...",
+      "reality": "Khách hàng dùng Android không đăng nhập được hoặc bị khóa iPay dù mạng bình thường, hoặc không cài được hạn mức FacePay trên 0đ (tự động reset về 0đ).",
+      "rootCause": "Trên thiết bị Android có cài đặt ứng dụng Auto Clicker, ứng dụng có ký hiệu emoji ở tên, hoặc ứng dụng lạ/giả mạo đang được cấp quyền Hỗ trợ / Trợ năng (Accessibility) có nguy cơ chiếm quyền điều khiển từ xa.",
+      "steps": [
+        "Hướng dẫn khách hàng vào Cài đặt (Settings) trên điện thoại Android -> Hỗ trợ / Trợ năng (Accessibility) -> Dịch vụ được cài đặt (Installed services).",
+        "Tìm các ứng dụng lạ, Auto Clicker, phần mềm điều khiển từ xa hoặc app có ký hiệu emoji -> Tắt (Off) quyền Trợ năng và tốt nhất gỡ bỏ ứng dụng không rõ nguồn gốc.",
+        "Tham khảo hướng dẫn chi tiết theo từng dòng máy (Samsung, Oppo, Xiaomi, Vivo...) tại trang chính thức VietinBank: https://www.vietinbank.vn/khaixuandonloc/compability-guide/pages/hd-accessibility/index.html",
+        "Trường hợp hạn mức FacePay cứ tự reset về 0đ mà khách không tự tìm thấy app rủi ro: CN tạo yêu cầu BSS đề nghị ITD cung cấp tên chi tiết phần mềm nghi ngờ chiếm quyền để tư vấn khách xóa."
+      ],
+      "advisoryNote": "Cảnh báo khách hàng tuyệt đối không cài file .apk hoặc ứng dụng giả mạo cơ quan thuế/chính phủ/điện lực yêu cầu bật quyền Trợ năng.",
+      "customerScript": "Dạ điện thoại Android của anh/chị đang bật quyền Hỗ trợ/Trợ năng (Accessibility) cho một ứng dụng có nguy cơ mất an toàn nên iPay tự động chặn để bảo vệ tài khoản. Anh/chị vào Cài đặt -> Trợ năng -> Dịch vụ được cài đặt để tắt hoặc gỡ bỏ các app lạ/Auto Clicker theo hướng dẫn trên website VietinBank giúp em, sau đó đăng nhập lại nhé ạ.",
+      "systems": ["VietinBank iPay Android", "BSS (nếu cần tra tên app)"],
+      "escalationContact": "Hướng dẫn Accessibility trên vietinbank.vn · Tạo BSS gửi ITD",
+      "referenceDoc": "Q&A · Tình huống điển hình Mục 2 & Mục 5"
+    },
+    {
+      "id": "chinese-phone-source-login",
+      "code": "SOURCE-INVALID / C-1003 / C--1005",
+      "title": "Lỗi đăng nhập / kích hoạt thiết bị mới (Xách tay TQ, Mạng, BlackBerry)",
+      "channel": "ipay-login",
+      "channelLabel": "Đăng nhập & Soft OTP",
+      "roles": ["gdv", "hotro"],
+      "resolutionLevel": "customer",
+      "resolutionLabel": "Kiểm tra nguồn tải / Mạng / Bàn phím",
+      "errorMessage": "Dịch vụ không thực hiện được trong lúc này... / (C-1003) / (C--1005) / Sai mật khẩu trên BlackBerry",
+      "reality": "Khách hàng đổi máy mới hoặc đăng nhập lại gặp lỗi ngay sau khi nhập OTP hoặc vừa mở ứng dụng.",
+      "rootCause": "1) Máy nội địa/xách tay Trung Quốc (Oppo, Xiaomi, Redmi, Vivo, Realme, Honor, Huawei) cài CH Play qua app bắc cầu (nguồn không chính thống) hoặc đã Root. 2) Lỗi C-1003 / C--1005 do chất lượng mạng không ổn định. 3) Máy có bàn phím vật lý (BlackBerry) nhập MK bằng phím cứng bị chặn bởi cơ chế bàn phím ảo chống keylogger.",
+      "steps": [
+        "Nếu báo lỗi C-1003 hoặc C--1005: hướng dẫn khách tắt Wifi hiện tại, chuyển sang 4G/5G hoặc Wifi khác, khởi động lại máy rồi đăng nhập lại.",
+        "Nếu dùng máy BlackBerry / máy có bàn phím vật lý: hướng dẫn khách KHÔNG bấm phím cứng, chạm cảm ứng trực tiếp vào ô mật khẩu để mở bàn phím ảo bảo mật của iPay và nhập lại.",
+        "Nếu dùng điện thoại nội địa Trung Quốc: giải thích hệ thống chỉ hỗ trợ bản app tải trực tiếp từ Google Play / App Store chính thức và hệ điều hành quốc tế chưa Root -> khuyến nghị dùng thiết bị quốc tế chính hãng hoặc dùng trình duyệt iPay Web.",
+        "Nếu không tải được app từ CH Play trên Android: hướng dẫn xóa cache CH Play hoặc vào Cài đặt -> Tài khoản -> Google đăng nhập lại tài khoản Gmail đã đổi mật khẩu."
+      ],
+      "advisoryNote": "Tránh để giao dịch viên xóa app/cài lại nhiều lần vô ích nếu nguyên nhân là máy nội địa Trung Quốc chưa chạy ROM quốc tế.",
+      "customerScript": "Dạ trường hợp này mình kiểm tra giúp em 2 điểm: (1) Nếu đang dùng Wifi bị chập chờn (lỗi C-1003/C--1005), anh/chị đổi sang 4G rồi thử lại; (2) Nếu máy là bản nội địa/xách tay cài CH Play qua ứng dụng trung gian hoặc đã Root, hệ thống bảo mật chưa hỗ trợ bản cài đó nên anh/chị vui lòng sử dụng máy cài đặt từ Google Play/App Store chính thức hoặc truy cập iPay Web giúp em ạ.",
+      "systems": ["VietinBank iPay Mobile", "iPay Web"],
+      "escalationContact": "Tổng đài 1900 558 868",
+      "referenceDoc": "Q&A · Tình huống điển hình (Mục 1, 3, 4, 6)"
+    },
+    {
+      "id": "soft-otp-not-active",
+      "code": "SOFT-OTP-INACTIVE",
+      "title": "Lỗi Soft OTP: Vượt hạn mức SMS/RSA hoặc Dữ liệu Soft OTP bị chỉnh sửa",
+      "channel": "ipay-login",
+      "channelLabel": "Đăng nhập & Soft OTP",
+      "roles": ["gdv", "hotro"],
+      "resolutionLevel": "customer",
+      "resolutionLabel": "Kích hoạt lại Soft OTP",
+      "errorMessage": "Giao dịch vượt hạn mức xác thực SMS/RSA. Vui lòng cài đặt PTXT Soft OTP... / Dữ liệu Soft OTP bị chỉnh sửa",
+      "reality": "Khách đã bật Soft OTP hoặc từng dùng trước đó nhưng khi giao dịch hệ thống vẫn báo chưa kích hoạt Soft OTP hoặc lỗi dữ liệu Soft OTP.",
+      "rootCause": "Khách đổi thiết bị mới, xóa app cài lại, thay đổi cài đặt vân tay/khuôn mặt trên điện thoại, hoặc điện thoại chưa đáp ứng điều kiện bảo mật (chưa đặt khóa màn hình, tắt định vị, chưa bật giờ tự động), hoặc chưa phát sinh đủ GD tài chính xác thực SMS OTP.",
+      "steps": [
+        "Kiểm tra 3 điều kiện bắt buộc trên điện thoại của khách: (1) Đã cài mật khẩu/FaceID/vân tay mở khóa màn hình; (2) Đã bật Định vị (GPS/Location); (3) Đã bật cập nhật Ngày & Giờ tự động theo mạng.",
+        "Nếu gặp thông báo 'Dữ liệu Soft OTP bị chỉnh sửa': hướng dẫn khách xóa app iPay, tải lại từ cửa hàng chính thức và kích hoạt lại Soft OTP.",
+        "Sau khi bật Soft OTP trên máy mới/cài lại, hướng dẫn khách thực hiện thêm 01 giao dịch tài chính < 100 triệu đồng xác thực bằng SMS OTP để hoàn tất kích hoạt.",
+        "Trường hợp đã hết hạn mức SMS OTP trong ngày: hẹn khách chờ sang ngày hôm sau hoặc tạm gửi tiết kiệm số tiền nhỏ qua iPay rồi tất toán ngay nếu cần kích hoạt gấp (theo hướng dẫn nghiệp vụ), hoặc dùng iPay Web với SMS OTP nếu chưa kích hoạt Soft trên app."
+      ],
+      "advisoryNote": "Với iPay Web yêu cầu Soft OTP mà khách đang chờ cấp lại CCCD (chưa quét STH), có thể hướng dẫn thoát user trên app (inactive Soft OTP) để dùng SMS OTP trên iPay Web cho giao dịch dưới 10 triệu.",
+      "customerScript": "Dạ do anh/chị vừa đổi thiết bị/cài lại app hoặc thay đổi bảo mật trên máy nên Soft OTP cần kích hoạt lại. Anh/chị kiểm tra máy đã bật khóa màn hình, bật định vị và chỉnh giờ tự động, sau đó thực hiện 01 giao dịch tài chính dưới 100 triệu xác thực bằng SMS OTP là Soft OTP sẽ hoạt động bình thường ạ.",
+      "systems": ["VietinBank iPay Mobile", "iPay Web"],
+      "escalationContact": "Tổng đài 1900 558 868",
+      "referenceDoc": "Q&A · Mục 13 Xác thực Soft OTP"
+    },
+    {
+      "id": "face-exists-and-tilt",
+      "code": "0-225:80 / C 0-217-80 / Y-AXIS",
+      "title": "Lỗi quét Sinh trắc học: Khuôn mặt đã tồn tại, Không khớp hoặc Lệch trục dọc",
+      "channel": "ekyc-sth",
+      "channelLabel": "eKYC & Sinh trắc học",
+      "roles": ["gdv", "hotro"],
+      "resolutionLevel": "counter",
+      "resolutionLabel": "Thao tác lại / Gỡ tích xanh Bankadmin",
+      "errorMessage": "Khuôn mặt đã tồn tại 0-225:80 / Khuôn mặt không khớp C 0-217-80 / authentication fail data / the face is tilted in the y-axis / Sai quá số lần 24h",
+      "reality": "Khách hàng đổi mật khẩu, đổi thiết bị hoặc xác thực FacePay bị từ chối khuôn mặt hoặc bị khóa 24 giờ.",
+      "rootCause": "Camera để quá gần (< 40cm), cúi/ngửa mặt (y-axis), lóa sáng/ngược sáng; hoặc do CIF bị gom đã quét STH trước đó; hoặc ảnh STH trước đây trên iPay bị lỗi thiếu kiểm tra liveness.",
+      "steps": [
+        "Lỗi 'authentication fail data' / 'tilted in the y-axis': Hướng dẫn khách ngồi thẳng, giữ điện thoại ngang tầm mắt cách 40–50cm, không cúi/ngửa/nghiêng đầu, đủ ánh sáng không lóa mắt hay giấy tờ.",
+        "Lỗi 'Khuôn mặt đã tồn tại' khi đổi máy không có nhu cầu FacePay gấp: Tại bước chụp GTTT, thử lấy tay che một góc GTTT làm lỗi 3 lần để hệ thống chuyển sang kích hoạt bằng thẻ active (hoặc tạm hủy đăng ký lại qua SMS). Nếu có nhu cầu STH đầy đủ -> ra Quầy có thiết bị STH.",
+        "Lỗi 'Khuôn mặt không khớp C 0-217-80' sau khi từng quét STH: GDV & KSV vào Bankadmin thực hiện gỡ bỏ tích xanh STH, sau đó thu thập lại STH qua VTB Teller hoặc iPay trên máy khách.",
+        "Lỗi 'Xác thực sai quá số lần cho phép... 24h': Đợi đủ 24 giờ hệ thống tự mở khóa; cập nhật iPay Android bản > 5.6.4; tạm thời có thể thử đăng nhập iPay Web trước rồi quay lại app."
+      ],
+      "advisoryNote": "Nếu khách hàng không thể quét FacePay trong trường hợp bất khả kháng (dị tật/thương tật khuôn mặt...), CN xác thực thông tin và gửi email CNTT@vietinbank.vn hoặc tạo BSS đề nghị nâng hạn mức số tiền tối thiểu cần quét FacePay (đủ thông tin theo mẫu).",
+      "customerScript": "Dạ khi quét khuôn mặt anh/chị vui lòng ngồi thẳng, giữ điện thoại ngang tầm mắt cách khoảng 40–50cm ở nơi đủ sáng và không bị lóa. Nếu hệ thống báo dữ liệu khuôn mặt cũ chưa khớp hoặc trùng dữ liệu đã lưu trước đó, anh/chị vui lòng ghé CN/PGD gần nhất mang theo CCCD gắn chip để bên em reset trạng thái sinh trắc học và hỗ trợ quét lại chuẩn xác ạ.",
+      "systems": ["VietinBank iPay", "Bankadmin", "VTB Teller", "BSS"],
+      "escalationContact": "Bankadmin (GDV + KSV) · cntt@vietinbank.vn / BSS",
+      "referenceDoc": "Q&A · Tình huống điển hình STH & Phụ lục 02"
+    },
+    {
+      "id": "new-cccd-u1-and-teller-sync",
+      "code": "U1 / Sync Teller-iPay / 500",
+      "title": "Lỗi Thẻ Căn cước mới (từ 01/07/2024), Đồng bộ VTB Teller & Lỗi 500",
+      "channel": "ekyc-sth",
+      "channelLabel": "eKYC & Sinh trắc học",
+      "roles": ["gdv", "hotro"],
+      "resolutionLevel": "counter",
+      "resolutionLabel": "Luồng VTB Teller / BTS / BSS",
+      "errorMessage": "Loại giấy tờ không hợp lệ. Vui lòng kiểm tra lại! (U1) / Teller đã tích xanh nhưng iPay chưa xác minh / HttpServerErrorException: 500",
+      "reality": "Khách dùng mẫu Thẻ Căn cước mới cấp từ 01/07/2024 bị lỗi U1 trên iPay, hoặc đã quét tại Quầy trên VTB Teller nhưng iPay vẫn chưa cập nhật tích xanh, hoặc màn hình BTS trắng/thiếu dữ liệu.",
+      "rootCause": "App iPay bản cũ chưa hỗ trợ đọc mẫu Thẻ Căn cước mới; hoặc bản ghi trên BTS chưa được KSV duyệt hoàn tất; hoặc lỗi đồng bộ dữ liệu STH giữa Teller App và iPay; hoặc lỗi trình duyệt BTS.",
+      "steps": [
+        "Mẫu Thẻ Căn cước mới (sau 01/07/2024): Đề nghị khách cập nhật bản iPay mới nhất, hoặc tại Quầy GDV thực hiện trên VTB Teller theo luồng 'CCCDGC/Thẻ căn cước' (quét thêm QR code mặt sau). Nếu lỗi chip, chụp ảnh lỗi lưu CPM và đi luồng giấy tờ thường 'Thẻ Căn Cước' (không yêu cầu KH ký cam kết). Lưu ý không cần đổi loại GTTT trên TPSS trước khi quét nếu CIF đang là CMND/CCCD không chip.",
+        "Teller đã tích xanh nhưng iPay chưa lên (hoặc đã cập nhật STH vẫn bị chặn): Hướng dẫn khách thoát hẳn app iPay và đăng nhập lại, hoặc tải bản iPay mới nhất. Nếu vẫn chưa đồng bộ -> kiểm tra BTS xem KSV đã duyệt chưa.",
+        "Lỗi màn hình BTS trắng / không đủ chức năng: Chuyển sang Firefox / Microsoft Edge / Chrome 126; đăng xuất, bấm F5 (Chrome) hoặc Ctrl+R (Firefox) / nút Restore session.",
+        "Đã duyệt đủ trên BTS mà vẫn chưa đồng bộ sang iPay hoặc gặp lỗi HttpServerErrorException: 500 -> CN khởi tạo yêu cầu BSS gửi CNTT hỗ trợ đồng bộ."
+      ],
+      "advisoryNote": "Để kiểm tra trạng thái xanh/vàng/xám của khách tại Quầy, GDV có thể tap lại CCCD gắn chip qua Teller App hoặc nhờ khách kiểm tra trên iPay.",
+      "customerScript": "Dạ thẻ Căn cước mẫu mới hoặc dữ liệu vừa cập nhật tại quầy cần phiên bản iPay mới nhất và thao tác thoát ra đăng nhập lại để đồng bộ. Em đã kiểm tra trạng thái phê duyệt trên hệ thống cho anh/chị; anh/chị vui lòng cập nhật app, đăng xuất và đăng nhập lại giúp em nhé ạ.",
+      "systems": ["VTB Teller", "BTS", "CPM", "BSS"],
+      "escalationContact": "KSV Quầy (BTS) · Tạo BSS gửi ITD/CNTT",
+      "referenceDoc": "Q&A · Cập nhật STH 12/2024 & VTB Teller"
+    },
+    {
+      "id": "account-dormant-tax-savings",
+      "code": "DORMANT / CIF-TAX / HKD",
+      "title": "Lỗi chưa ĐK dịch vụ (TK Ngủ), Ẩn ô Nộp thuế, HKD/Nước ngoài gửi Tiết kiệm",
+      "channel": "chuyen-tien-phi",
+      "channelLabel": "Chuyển tiền, Thuế & Phí",
+      "roles": ["gdv", "hotro"],
+      "resolutionLevel": "counter",
+      "resolutionLabel": "Kiểm tra TPSS / Duy trì CIF",
+      "errorMessage": "Quý khách chưa đăng ký sử dụng dịch vụ này... / Ẩn tích 'Nộp thuế cho chính mình' / KH nước ngoài không được gửi TK / Xảy ra lỗi khi HKD gửi TK",
+      "reality": "Khách hàng đã đăng ký iPay nhiều lần nhưng vẫn không chuyển tiền được, không tích được nộp thuế cho chính mình, hoặc không mở được sổ tiết kiệm online.",
+      "rootCause": "1) Tài khoản thanh toán đang ở trạng thái Ngủ (Dormant) — iPay chỉ hoạt động khi TK ở trạng thái Active. 2) Trường Loại mã số thuế trên CIF chưa được cấu hình. 3) Thiếu trường Quốc tịch trên CIF khiến hệ thống nhận nhầm KH Việt Nam thành KH nước ngoài. 4) Theo quy định, tài khoản Hộ kinh doanh (HKD) và TK Giám hộ không được gửi tiết kiệm online trên iPay.",
+      "steps": [
+        "Báo 'Chưa đăng ký sử dụng dịch vụ này' dù đã có iPay: Kiểm tra trạng thái TKTT trên TPSS xem có đang ở trạng thái Ngủ (Dormant) không -> Hướng dẫn khách kích hoạt lại TKTT (Active).",
+        "Ẩn ô 'Nộp thuế cho chính mình': Vào duy trì CIF trên TPSS bổ sung/cấu hình đúng Loại mã số thuế cho khách hàng.",
+        "Báo 'Khách hàng nước ngoài không được quyền sử dụng' khi gửi TK online (dù là người VN): Vấn tin CIF trên TPSS, kiểm tra trường Quốc tịch bị trống -> Duy trì CIF chọn đúng Quốc tịch, trình KSV duyệt.",
+        "Tài khoản HKD / Tài khoản Giám hộ gửi TK online báo lỗi: Giải thích quy định chỉ cá nhân (không phải HKD/giám hộ) mới gửi TK trên iPay -> Mời KH ra Quầy mở sổ tiết kiệm.",
+        "Lỗi 'Mã cán bộ giới thiệu (UserAD) không hợp lệ' khi gửi TK online: Điện toán CN liên hệ BS.NSD kích hoạt lại user Core/IB đang bị revoked."
+      ],
+      "advisoryNote": "Ngoài ra, lỗi tạo Profile OTP khi KSV phê duyệt đăng ký iPay thường do SĐT có ký tự lạ/thiếu số hoặc Tên KH > 50 ký tự / có ký tự tiếng Việt -> rà soát duy trì lại CIF.",
+      "customerScript": "Dạ trường hợp này do thông tin tài khoản/CIF trên hệ thống cần kích hoạt lại trạng thái hoạt động hoặc bổ sung trường Quốc tịch/Loại mã số thuế (hoặc tài khoản Hộ kinh doanh/Giám hộ chỉ hỗ trợ mở tiết kiệm tại quầy theo quy định). Anh/chị vui lòng ghé CN/PGD gần nhất để bên em cập nhật ngay giúp mình giao dịch thuận lợi ạ.",
+      "systems": ["TPSS (CIF & TKTT)", "CT Register", "BS.NSD"],
+      "escalationContact": "GDV & KSV tại Quầy · Điện toán CN (BS.NSD)",
+      "referenceDoc": "Q&A · Mục 4, 12, 13"
+    },
+    {
+      "id": "cant-bind-request",
+      "code": "Can't bind request0-220:80",
+      "title": "Lỗi đăng nhập / cấp lại mật khẩu: CAN'T BIND REQUEST",
+      "channel": "ipay-login",
+      "channelLabel": "Đăng nhập & Soft OTP",
+      "roles": ["gdv", "hotro"],
+      "resolutionLevel": "itd-bss",
+      "resolutionLabel": "Chuyển ITD cập nhật mã CN",
+      "errorMessage": "CAN'T BIND REQUEST / Can't bind request0-220:80",
+      "reality": "Khách hàng thực hiện đăng nhập hoặc cấp lại mật khẩu trên thiết bị mới thì màn hình báo lỗi ngay tại bước nhập OTP kích hoạt.",
+      "rootCause": "Lỗi do mã chi nhánh cũ trên dữ liệu khách hàng đang ở định dạng 3 chữ số, trong khi hệ thống hiện tại yêu cầu mã chi nhánh chuẩn định dạng 5 chữ số.",
+      "steps": [
+        "Ghi nhận thông tin CIF, Username iPay và ảnh chụp màn hình lỗi 'Can't bind request0-220:80'.",
+        "Không yêu cầu khách hàng xóa app cài lại nhiều lần vì đây là lỗi định dạng dữ liệu mã chi nhánh.",
+        "Chuyển yêu cầu lên bộ phận ITD / Tạo ticket BSS để ITD cập nhật lại mã chi nhánh 5 chữ số cho khách hàng."
+      ],
+      "advisoryNote": "Thông báo khách hàng đây là lỗi đồng bộ mã chi nhánh cũ trên hệ thống và bộ phận kỹ thuật sẽ cập nhật lại.",
+      "customerScript": "Dạ lỗi này phát sinh do mã chi nhánh gắn trên hồ sơ cũ của anh/chị chưa đồng bộ định dạng mới trên hệ thống. Em đã ghi nhận thông tin để chuyển bộ phận kỹ thuật cập nhật lại mã chi nhánh giúp anh/chị kích hoạt lại ứng dụng nhanh chóng ạ.",
+      "systems": ["Core / TPSS", "BSS", "ITD"],
+      "escalationContact": "ITD qua hệ thống BSS",
+      "referenceDoc": "Q&A · Tình huống điển hình Mục 4"
+    },
+    {
+      "id": "efast-token-auth-batch",
+      "code": "eFAST-TOKEN / AUTH / BATCH",
+      "title": "Lỗi VietinBank eFAST (KHDN): Chữ ký số USB Token, Signer & Duyệt lệnh",
+      "channel": "efast",
+      "channelLabel": "VietinBank eFAST",
+      "roles": ["efast", "gdv", "hotro"],
+      "resolutionLevel": "counter",
+      "resolutionLabel": "Kiểm tra Token / Phân quyền eFAST",
+      "errorMessage": "Không tìm thấy chữ ký số / Lỗi VietinBank Signer / Sai mã PIN Token / Lệnh chưa được KSV ký duyệt / Lỗi chuyển khoản theo lô",
+      "reality": "Khách hàng doanh nghiệp (Kế toán lập lệnh / Chủ tài khoản ký duyệt) không đăng nhập, không ký số được bằng USB Token, hoặc giao dịch chờ duyệt bị treo/sai định dạng file lô trên eFAST Web & eFAST Mobile.",
+      "rootCause": "Chưa bật hoặc cài sai phiên bản phần mềm ký số VietinBank Signer/Plugin trình duyệt; USB Token hết hạn chứng thư số hoặc cắm lỏng/lỗi driver; nhập sai PIN quá số lần bị khóa Token; phân quyền hạn mức/vai trò (Lập lệnh vs Kiểm soát/Duyệt lệnh) chưa khớp; hoặc file chi lương/chuyển khoản theo lô sai định dạng/số tiền nhỏ hơn quy định.",
+      "steps": [
+        "Kiểm tra thiết bị & phần mềm ký số: Đảm bảo đã cắm đúng USB Token của người ký, cài đặt và đang chạy dịch vụ VietinBank Signer bản mới nhất tải từ cổng chính thức https://www.vietinbank.vn/, dùng trình duyệt Chrome/Edge bản cập nhật.",
+        "Kiểm tra trạng thái Chứng thư số (CA) và PIN Token: Nếu Token hết hạn gia hạn CA hoặc khóa PIN -> hướng dẫn liên hệ nhà cung cấp chữ ký số (VNPT-CA, Viettel-CA, BKAV...) hoặc ra Quầy hỗ trợ mở/cập nhật số Serial Token mới trên hệ thống eFAST.",
+        "Kiểm tra luồng Lập & Duyệt lệnh: Xác nhận giao dịch đã được User Lập lệnh đẩy sang đúng User Duyệt lệnh/Kế toán trưởng/Giám đốc theo ma trận phê duyệt (1 cấp hay nhiều cấp) và còn trong hạn mức.",
+        "Nếu dùng eFAST Mobile / Soft OTP doanh nghiệp: kiểm tra đồng bộ giờ hệ thống, định vị và kích hoạt Soft OTP tương tự quy trình bảo mật thiết bị.",
+        "Với lỗi chuyển tiền theo lô/nộp thuế điện tử KHDN: kiểm tra lại mẫu file Excel chuẩn eFAST (không chứa ký tự đặc biệt, đúng mã ngân hàng, đủ số dư khả dụng + phí) và trạng thái kết nối Cổng Thuế/Hải quan."
+      ],
+      "advisoryNote": "Khuyến nghị KHDN chỉ tải bộ cài VietinBank Signer và truy cập cổng VietinBank eFAST từ website chính thức https://www.vietinbank.vn/ để tránh website giả mạo.",
+      "customerScript": "Dạ đối với lỗi ký duyệt trên VietinBank eFAST, anh/chị vui lòng kiểm tra USB Token đã cắm chắc và phần mềm VietinBank Signer tải từ https://www.vietinbank.vn/ đang bật ở góc màn hình chưa, đồng thời kiểm tra hạn chứng thư số trên Token. Nếu lỗi liên quan đến khóa PIN, thay đổi Serial Token mới hoặc phân quyền duyệt lệnh, doanh nghiệp vui lòng liên hệ Chuyên viên QHKH doanh nghiệp / CN quản lý hoặc tổng đài 1900 558 868 để được kiểm tra ngay ạ.",
+      "systems": ["VietinBank eFAST Web/Mobile", "VietinBank Signer", "TPSS Doanh nghiệp"],
+      "escalationContact": "QHKH Doanh nghiệp / P.DVKH · Tổng đài 1900 558 868",
+      "referenceDoc": "Nghiệp vụ hỗ trợ VietinBank eFAST KHDN"
+    }
+  ],
+  "errorCodes": [
+    { "code": "MBS001", "group": "shield", "groupLabel": "VietinBank Shield", "meaning": "IOS - App: Ứng dụng VietinBank iPay trên iOS đã bị chỉnh sửa.", "action": "Chặn GD 3h. Yêu cầu KH gỡ app iPay hiện tại, cài mới từ App Store và đổi mật khẩu (User, pass, OTP).", "handler": "GDV / Tổng đài / Bankadmin" },
+    { "code": "MBS002", "group": "shield", "groupLabel": "VietinBank Shield", "meaning": "Malicious apps: Phát hiện ứng dụng độc hại trên thiết bị (hiển thị tên sau appName=...).", "action": "Tra tên app sau 'appName=' trên Bankadmin, yêu cầu KH gỡ đúng app đó, đổi mật khẩu, chờ 3h.", "handler": "GDV / Tổng đài / Bankadmin" },
+    { "code": "MBS003", "group": "shield", "groupLabel": "VietinBank Shield", "meaning": "Dangerous device: Thiết bị chuyên dụng của hacker bị đánh giá nguy hiểm.", "action": "Chặn GD 3h. Khuyến nghị đổi thiết bị an toàn, đổi mật khẩu, bảo mật User/Pass/OTP.", "handler": "Bankadmin / Tổng đài" },
+    { "code": "MBS004", "group": "shield", "groupLabel": "VietinBank Shield", "meaning": "Install source invalid: Cài iPay từ nguồn không hợp lệ (không phải Google Play/App Store).", "action": "Gỡ bản iPay hiện tại, cài trực tiếp từ CH Play/App Store, quét/gỡ malware, đổi mật khẩu.", "handler": "GDV / Tổng đài / Bankadmin" },
+    { "code": "MBS005", "group": "shield", "groupLabel": "VietinBank Shield", "meaning": "Android - App Repack: Ứng dụng VietinBank iPay trên Android đã bị chỉnh sửa/đóng gói lại.", "action": "Chặn GD 3h. Gỡ app hiện tại, cài lại từ Google Play chính thức, đổi mật khẩu.", "handler": "GDV / Tổng đài / Bankadmin" },
+    { "code": "MBS008 / MDS_ERROR / 91823", "group": "shield", "groupLabel": "VietinBank Shield", "meaning": "Thiết bị không đáp ứng tiêu chuẩn an toàn NHNN (Root/Jailbreak, pin/phần cứng bất thường, app can thiệp).", "action": "Cập nhật OS, gỡ app nguồn ngoài/VPN/clone, cài lại iPay chính thức, chờ 3h hoặc kiểm tra phần cứng.", "handler": "GDV / Tổng đài" },
+    { "code": "V02", "group": "shield", "groupLabel": "VietinBank Shield", "meaning": "User đã bị chặn (KH bị chặn bởi MBS001–MBS005 nhưng vẫn tiếp tục giao dịch).", "action": "Tra cứu bản ghi đầu tiên tương ứng MBS001–MBS005 trên Bankadmin và xử lý theo mã lỗi gốc.", "handler": "GDV / Tổng đài / Bankadmin" },
+
+    { "code": "006 / 007 / 015", "group": "restriction", "groupLabel": "Mã hạn chế eKYC", "meaning": "Khách hàng mở TK qua eKYC có cảnh báo AML.", "action": "Tra cứu hệ thống AML, in KQ trình KSV duyệt, gỡ hạn chế ghi nợ/có (nếu mở bởi eKYC_mobile) và mail cntl@vietinbank.vn / cntt@vietinbank.vn.", "handler": "GDV + KSV Quầy" },
+    { "code": "006 / 013", "group": "restriction", "groupLabel": "Mã hạn chế eKYC", "meaning": "Khách hàng bị đánh dấu giả mạo / nghi ngờ giả mạo (hoặc trùng CCCD).", "action": "Mời KH ra Quầy KYC tăng cường, lưu CPM, gỡ hạn chế. Nếu hoàn tiền về TK 013 không liên hệ được KH: phong tỏa âm mã 74 <= 10 phút.", "handler": "GDV + KSV Quầy" },
+    { "code": "016", "group": "restriction", "groupLabel": "Mã hạn chế eKYC", "meaning": "Mở tài khoản số đẹp qua eKYC nhưng hệ thống chưa thu được phí.", "action": "Hướng dẫn KH nộp tiền >= phí số đẹp vào TK chỉ định thu phí (tối đa 10 phút thu phí, quá 3 ngày tự hủy giữ số).", "handler": "KH / GDV" },
+    { "code": "019", "group": "restriction", "groupLabel": "Mã hạn chế eKYC", "meaning": "Hạn chế theo TT17 dù KH đã quét C06 (do TK thuộc CIF bị gom hoặc sai nhóm đối tượng Hộ gia đình).", "action": "Kiểm tra GTTT còn hiệu lực -> GDV gỡ thủ công mã 019 tại 'Hạn chế giao dịch' trên TPSS.", "handler": "GDV Quầy" },
+
+    { "code": "C (Complete)", "group": "vcoms", "groupLabel": "Giải ngân 24/7 (VCOMS)", "meaning": "Đã phát sinh dư nợ, hạch toán GL và chuyển qua cổng TT đến NH thụ hưởng.", "action": "NH thụ hưởng đã nhận nhưng chưa hạch toán cho người nhận -> CB QHKH báo KH liên hệ NH thụ hưởng.", "handler": "CB QHKH" },
+    { "code": "P (Pending)", "group": "vcoms", "groupLabel": "Giải ngân 24/7 (VCOMS)", "meaning": "Đã chuyển qua cổng TT Napas 1.0 nhưng chưa có thông tin phản hồi.", "action": "Thực hiện theo Phụ lục 01a VB SP 61.02, đề nghị TTTT thực hiện tra soát.", "handler": "CN / TTTT" },
+    { "code": "CA (Cancel)", "group": "vcoms", "groupLabel": "Giải ngân 24/7 (VCOMS)", "meaning": "Đã chuyển đến cổng TT nhưng giao dịch bị từ chối (tiền hoàn về GL đuôi 300).", "action": "GDV tra bút toán theo số điện chuyển tiền trong GL đuôi 300; CN liên hệ KH chuyển tiếp hoặc thu nợ TK vay.", "handler": "GDV / CN" },
+    { "code": "U (Unknow)", "group": "vcoms", "groupLabel": "Giải ngân 24/7 (VCOMS)", "meaning": "Đã ghi nợ TK vay & có GL, chưa hạch toán qua kênh thanh toán.", "action": "Thực hiện theo Phụ lục 01a VB SP 61.02 (GDV kiểm tra TK GL); CN liên hệ KH chuyển tiếp hoặc thu nợ TK vay.", "handler": "GDV / CN" },
+    { "code": "E (Error)", "group": "vcoms", "groupLabel": "Giải ngân 24/7 (VCOMS)", "meaning": "Đã khởi tạo TK vay nhưng KHÔNG phát sinh dư nợ, không hạch toán.", "action": "CB QHKH đóng TK vay chi tiết trên TPSS; nếu phát sinh mã hồ sơ trên VCOMS, mail CNTT đính kèm bằng chứng để xóa mã hồ sơ.", "handler": "CB QHKH / CNTT" },
+
+    { "code": "(B)(account-service)(99)", "group": "core-app", "groupLabel": "Core & Ứng dụng iPay", "meaning": "Lãi suất sau áp dụng Mã ưu đãi vượt quy định NHNN/VietinBank.", "action": "Kiểm tra điều kiện mã, thử bỏ mã hoặc liên hệ đúng CN/PGD cấp mã.", "handler": "KH / CN cấp mã" },
+    { "code": "(B)(authen-service)(02)", "group": "core-app", "groupLabel": "Core & Ứng dụng iPay", "meaning": "Thông tin GTTT không trùng khớp thông tin trên hệ thống Core/CIF.", "action": "KH mang CCCD gốc ra Quầy duy trì CIF (đủ Loại & Số GTTT) và KSV duyệt.", "handler": "GDV + KSV Quầy" },
+    { "code": "2060: Invalid High/Low Amount", "group": "core-app", "groupLabel": "Core & Ứng dụng iPay", "meaning": "Số tiền chuyển không hợp lệ (thấp hơn 10.000đ, vượt hạn mức hoặc sai định dạng).", "action": "Nhập lại số tiền tròn >= 10.000đ, kiểm tra hạn mức gói TK và LSGD.", "handler": "KH / Hỗ trợ" },
+    { "code": "2123: #MAXDRCT#", "group": "core-app", "groupLabel": "Core & Ứng dụng iPay", "meaning": "Hạn chế giải ngân TK thấu chi (nhảy nhóm nợ, chưa khai báo MĐSDV...).", "action": "CB Tín dụng kiểm tra nhóm nợ CIF & Dịch vụ TK vay -> Xử lý giải ngân trên TPSS.", "handler": "CB Tín dụng" },
+    { "code": "C-1003 / C--1005", "group": "core-app", "groupLabel": "Core & Ứng dụng iPay", "meaning": "Lỗi kết nối mạng khi đăng nhập iPay.", "action": "Đổi sang mạng 4G/Wifi khác ổn định hơn, khởi động lại máy và thử lại.", "handler": "KH / Tổng đài" },
+    { "code": "Can't bind request0-220:80", "group": "core-app", "groupLabel": "Core & Ứng dụng iPay", "meaning": "Lỗi mã chi nhánh cũ định dạng 3 chữ số (chuẩn mới 5 chữ số).", "action": "Chuyển ITD/BSS cập nhật lại mã chi nhánh 5 chữ số.", "handler": "ITD / BSS" },
+    { "code": "0-225:80 / C 0-217-80", "group": "core-app", "groupLabel": "Core & Ứng dụng iPay", "meaning": "Khuôn mặt đã tồn tại (0-225:80) hoặc Không khớp dữ liệu khuôn mặt đã quét (C 0-217-80).", "action": "GDV & KSV gỡ tích xanh trên Bankadmin rồi thu thập lại qua VTB Teller/iPay (hoặc 3 lần che góc GTTT dùng thẻ active nếu chỉ cần login).", "handler": "GDV + KSV" },
+    { "code": "U1 (Thẻ căn cước mới)", "group": "core-app", "groupLabel": "Core & Ứng dụng iPay", "meaning": "Loại giấy tờ không hợp lệ (thường gặp với Thẻ Căn cước mẫu mới từ 01/07/2024).", "action": "Cập nhật iPay mới nhất hoặc quét tại Quầy qua VTB Teller (luồng CCCDGC/Thẻ căn cước có QR mặt sau).", "handler": "KH / GDV Quầy" },
+    { "code": "HttpServerErrorException: 500", "group": "core-app", "groupLabel": "Core & Ứng dụng iPay", "meaning": "Lỗi máy chủ khi đăng ký sinh trắc học qua VietinBank iPay.", "action": "CN khởi tạo ticket BSS để kiểm tra và xử lý.", "handler": "CN / BSS" },
+
+    { "code": "SVC-OFFSTH-80", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Mã lỗi khi đang tắt tất cả chức năng của Sinh trắc học.", "action": "Kiểm tra cấu hình STH hệ thống / thử lại sau khi dịch vụ bật.", "handler": "ITD / Hỗ trợ" },
+    { "code": "ERR-REDIRECT-31 / ERR-COUNT-31", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Sai quá số lần đăng ký iPay, quên mật khẩu, kích hoạt app (điều hướng OTP hoặc báo lỗi).", "action": "Đợi hết thời gian khóa/thực hiện luồng OTP hoặc ra Quầy hỗ trợ.", "handler": "KH / GDV" },
+    { "code": "SVC-LOWER-81", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Tỉ lệ chấp nhận sinh trắc học thấp.", "action": "Chụp lại ở nơi đủ sáng, không ngược sáng, giữ máy ổn định.", "handler": "KH" },
+    { "code": "ERR-LIVENESS-12", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Khuôn mặt sử dụng ảnh 2D (chụp qua ảnh/màn hình).", "action": "Yêu cầu chụp trực tiếp khuôn mặt thật, không qua ảnh hoặc màn hình khác.", "handler": "KH" },
+    { "code": "FACE-DIFF-63", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Ảnh chụp liveness face và ảnh khác không cùng một người.", "action": "Đảm bảo chỉ có 1 người trong khung hình, không để người khác lọt vào camera.", "handler": "KH" },
+    { "code": "FMDC-LIPS-43 / RIGHTEYE-42 / LEFTEYE-41", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Ảnh chân dung chưa rõ miệng hoặc chưa rõ mắt trái/mắt phải.", "action": "Tháo kính, khẩu trang, nhìn thẳng camera nơi đủ ánh sáng.", "handler": "KH" },
+    { "code": "FACE-BLUR-32 / FACE-SAME-64", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Ảnh chân dung bị mờ (32) hoặc ảnh thẳng trùng với ảnh nghiêng (64).", "action": "Giữ chắc tay, làm đúng động tác quay trái/phải/nhìn thẳng theo hướng dẫn.", "handler": "KH" },
+    { "code": "SVC-SELFIESCREEN-06 / 08", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Ảnh chân dung chụp từ màn hình (phát hiện vân màn hình 08 / viền màn hình 06).", "action": "Chụp trực tiếp người thật, không chụp lại từ thiết bị khác.", "handler": "KH" },
+    { "code": "ERR-MATCHNFC-31 / 32 & ERR-MATCH-30", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Độ khớp giữa ảnh NFC/GTTT và ảnh chân dung selfie thấp.", "action": "Chụp lại selfie rõ nét; nếu khuôn mặt hiện tại thay đổi nhiều so với CCCD -> làm lại CCCD.", "handler": "KH / GDV" },
+    { "code": "SVC-EXISTS-29", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Trùng khuôn mặt eKYC với khuôn mặt đã lưu trong hệ thống (check 1:n).", "action": "Kiểm tra KH đã có CIF/STH khác chưa, thực hiện gom CIF hoặc ra Quầy xác minh.", "handler": "GDV Quầy" },
+    { "code": "SVC-OVERLIMIT-20 / ERR-LIMITFAIL-22", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Quá tải request/phút (20) hoặc bị chặn do quá số lần eKYC fail (22).", "action": "Đợi 15 phút hoặc sang ngày hôm sau thử lại.", "handler": "KH" },
+    { "code": "ERR-LIMITBYIMEI-27 / STATUS-24", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Thiết bị mở quá số tài khoản cho phép (27) hoặc quá số yêu cầu mở TK (24).", "action": "Dùng thiết bị chính chủ của KH hoặc ra Quầy mở TKTT.", "handler": "GDV Quầy" },
+    { "code": "SVC-INVALIDIP-21", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Địa chỉ IP nước ngoài không được thực hiện luồng này.", "action": "Tắt VPN/proxy nước ngoài, dùng mạng Việt Nam hoặc liên hệ Quầy.", "handler": "KH" },
+    { "code": "VAL-QRCODE-64 / VAL-NFC-65", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Thông tin QR (64) hoặc NFC (65) không trùng khớp thông tin OCR.", "action": "Chụp lại GTTT rõ nét không lóa/mờ ở khoảng cách 40–50cm.", "handler": "KH" },
+    { "code": "PPR-CORNERCUT-36 / PPR-HOLE-37", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "GTTT bị mất góc (36) hoặc bị đục lỗ/che lấp vùng đục lỗ (37).", "action": "Không che tay vào góc GTTT; nếu giấy tờ hỏng/cắt góc -> dùng GTTT hợp lệ còn nguyên vẹn.", "handler": "KH" },
+    { "code": "SVC-EXP-06 / VAL-INVALID-51", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "GTTT hết hạn (06) hoặc loại GTTT không hợp lệ như bằng lái xe (51).", "action": "Sử dụng CCCD gắn chip/Thẻ căn cước còn hạn sử dụng.", "handler": "KH" },
+    { "code": "VAL-OCRCHIP-99 / OCRCONFIDENCE-99", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Độ tin cậy OCR các trường Họ tên/ID/Ngày cấp/Ngày sinh thấp (<40% hoặc <60%).", "action": "Lau sạch camera, chụp lại nơi đủ sáng, tránh lóa bóng lên chữ.", "handler": "KH" },
+    { "code": "SVC-FAC-405 / 406 / 407 / 408", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Mặt trên GTTT mờ/che (405), không nhận diện được mặt/quá nhỏ (406/407), lỗi hệ thống xác thực mặt (408).", "action": "Đưa khuôn mặt gần hơn nằm gọn khung hình nhưng không sát viền; nếu lỗi 408 thử lại sau.", "handler": "KH / Hỗ trợ" },
+    { "code": "SVC-PPR-401..408 / VERSO-PPR-401..408", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Core không nhận diện được khuôn dạng giấy tờ, ảnh chân dung trên GTTT hoặc dữ liệu mặt sau.", "action": "Đặt GTTT phẳng, đủ 4 góc, không nghiêng lệch, không chụp qua màn hình.", "handler": "KH" },
+    { "code": "SVC-INVALIDTOKEN-19 / COR-501 / SIG-01", "group": "ekyc", "groupLabel": "Mã lỗi eKYC (Phụ lục 03)", "meaning": "Token eKYC hết hạn (19), lỗi truyền nhận (501), sai checksum/chữ ký bảo mật.", "action": "Thoát phiên làm việc, đợi 15 phút và thao tác lại; cập nhật app bản mới nhất.", "handler": "KH / Hỗ trợ" },
+
+    { "code": "eFAST-SIGNER-ERR", "group": "efast", "groupLabel": "VietinBank eFAST", "meaning": "Không kết nối được VietinBank Signer hoặc không nhận USB Token chữ ký số.", "action": "Chạy VietinBank Signer bản mới nhất từ vietinbank.vn, kiểm tra cổng USB và chứng thư số.", "handler": "KHDN / QHKH / Tổng đài" },
+    { "code": "eFAST-AUTH-MATRIX", "group": "efast", "groupLabel": "VietinBank eFAST", "meaning": "Lệnh chuyển tiền/thanh toán đang chờ cấp Kiểm soát hoặc Giám đốc ký duyệt.", "action": "Thông báo đúng user có thẩm quyền đăng nhập eFAST kiểm tra mục Chờ duyệt và ký số.", "handler": "KHDN" }
+  ],
+  "faqs": [
+    {
+      "id": "faq-cyber-risk",
+      "category": "Bảo hiểm Cyber Risk & Hóa đơn (VBI)",
+      "question": "Ngày thu phí và cách tra cứu/hủy Bảo hiểm an ninh mạng Cyber Risk trên iPay?",
+      "answer": "Sản phẩm Cyber Risk có mức phí 3.000 VNĐ/tháng (miễn phí 02 kỳ đầu). Hợp đồng trước 19/10/2023 thu phí kỳ 3 từ ngày T+90; hợp đồng từ 19/10/2023 trở đi thu phí kỳ 3 từ ngày T+60 (các kỳ sau cách 30 ngày, thu trong khoảng từ Ngày thu phí đến +29 ngày).",
+      "keyPoints": [
+        "KH tự tra cứu/hủy trên iPay: Sức khỏe & đời sống => Mua bảo hiểm => Quản lý bảo hiểm VBI đã mua => chọn Hợp đồng và click Hủy.",
+        "Kiểm tra giao dịch thu phí tại LSGD trên iPay (có số tiền, kỳ thu phí, mã HĐ là số Giấy chứng nhận điện tử).",
+        "Tại Quầy/TPSS: GDV kiểm tra LSGD của TKTT thu phí để cung cấp mã HĐ và hướng dẫn KH tự hủy trên iPay Mobile."
+      ],
+      "owner": "Phòng NHS - KBL (huyenht6@vietinbank.vn)"
+    },
+    {
+      "id": "faq-bill-insurance",
+      "category": "Bảo hiểm Cyber Risk & Hóa đơn (VBI)",
+      "question": "Bảo hiểm hóa đơn (tiền điện) quyền lợi ra sao, claim và hoàn tiền tích nhầm thế nào?",
+      "answer": "Phí bảo hiểm là 3.000đ/hóa đơn tiền điện (thời hạn tối đa 45 ngày, không cộng gộp giữa các tháng). Tổng quyền lợi bảo vệ tối đa 50.000.000 VNĐ/hóa đơn: Tai nạn cá nhân tử vong do cháy/nổ/sét 20 triệu; Thiệt hại ngôi nhà sập toàn bộ/một phần kết cấu 20 triệu, không sập kết cấu 5 triệu.",
+      "keyPoints": [
+        "Xem hợp đồng: Tải app My VBI hoặc tra cứu tại https://myvbi.vn/tra-cuu.",
+        "Yêu cầu bồi thường (Claim): Thực hiện trực tiếp trên app My VBI => mục Billing Protection (thông báo trong vòng 30 ngày từ ngày xảy ra sự kiện).",
+        "Tích nhầm không muốn mua: KH gọi Contact Center của VBI hoặc VietinBank (1900 558 868) để chuyển thông tin về VBI hoàn tiền (VBI vẫn giữ nguyên quyền lợi BH cho KH)."
+      ],
+      "owner": "VBI & Contact Center VietinBank"
+    },
+    {
+      "id": "faq-alias-rules",
+      "category": "Đặt Alias tài khoản iPay",
+      "question": "Quy định đặt, đổi, trạng thái và phê duyệt Alias tài khoản trên iPay & TPSS?",
+      "answer": "Mỗi TKTT VNĐ đang hoạt động được đăng ký Alias (là SĐT trên CIF hoặc chuỗi 4–20 ký tự bắt đầu bằng chữ cái a–z, tiếp theo là a–z hoặc 0–9) và được đổi Alias tối đa 5 lần trên iPay. Hiện đã bỏ thu phí định kỳ hàng tháng (chỉ áp dụng thu phí 1 lần).",
+      "keyPoints": [
+        "Kích hoạt ngay: Nếu chọn theo gợi ý của iPay hoặc chỉ thêm chuỗi số (0-9) sau gợi ý.",
+        "Chờ phê duyệt tối đa 2 ngày làm việc: Nếu KH đặt Alias tự chọn -> CN quản lý Alias vào TPSS mục 'Tiện ích' duyệt qua 2 cấp (GDV đề xuất -> KSV phê duyệt).",
+        "6 trạng thái Alias: Active (duy nhất trạng thái được chuyển/nhận tiền), Disable, Close, Pending, Wait for payment, Reject.",
+        "Đổi Alias SĐT giữa 2 TK của cùng KH: Bước 1 đổi Alias TK cũ sang tên khác để giải phóng SĐT -> Bước 2 đặt Alias SĐT cho TK mới."
+      ],
+      "owner": "CN quản lý Alias (TPSS)"
+    },
+    {
+      "id": "faq-ekyc-limits",
+      "category": "Mở TK eKYC & Gói tài khoản",
+      "question": "Hạn mức eKYC tối đa bao nhiêu, muốn nâng hạn mức và chính sách Gói Smart/Gói 1015?",
+      "answer": "KH mở TK eKYC khi chưa có TKTT tại VietinBank có hạn mức tối đa 100 triệu/tháng/KH và bắt buộc 100% giao dịch xác thực sinh trắc học. Nếu đã mở TK/CIF tại quầy rồi mở thêm TK eKYC thì hưởng hạn mức Gói Smart (500 triệu/GD, 3 tỷ/ngày).",
+      "keyPoints": [
+        "Nâng hạn mức & cài FacePay đến 5 tỷ: KH ra Quầy thực hiện quét chữ ký lên hệ thống để tự động chuyển từ CIF trực tuyến (eKYC) sang CIF thông thường (lưu ý CN không quét chữ ký theo lô).",
+        "Gói TK Smart sau eKYC: Miễn phí chuyển khoản, duy trì iPay, thông báo số dư iPay, quản lý TK trong 12 tháng đầu; sau đó duy trì số dư BQ >= 2 triệu/tháng (nếu không đạt thu 15.000đ/tháng).",
+        "Lỗi đổi Gói không được miễn phí/sai hạn mức: Chuyển sang Gói khác rồi quay lại Gói cần đăng ký trên iPay (hoặc GDV cập nhật lại Gói iPay tại quầy).",
+        "Lưu ý Gói 1015: Khi đổi sang Gói 1015 online, hệ thống hủy đăng ký SMS BĐSD của các SĐT phụ trước đây -> muốn dùng tiếp phải ra Quầy đăng ký bổ sung."
+      ],
+      "owner": "GDV Quầy & Ngân hàng số"
+    },
+    {
+      "id": "faq-sms-bsds",
+      "category": "Dịch vụ Biến động số dư (SMS BSDS)",
+      "question": "Chính sách thu phí SMS BSDS mới và cách xử lý khi KH đóng tài khoản giữa kỳ?",
+      "answer": "Hệ thống tính số tin nhắn phát sinh thực tế vào ngày cuối tháng (11.000đ/tháng nếu < 15 tin nhắn) và thu tự động từ ngày 2–7 tháng kế tiếp. Các gói nhắc nợ/biến động khoản vay (Alert 45, 86), KH chi lương/trợ cấp XH, hoặc Premium Bank đăng ký trước 01/12/2021 không chịu ảnh hưởng (Premium sau 01/12/2021 chỉ miễn phí OTT).",
+      "keyPoints": [
+        "Đóng TKTT giữa kỳ: GDV tra cứu số SMS từ ngày 01 đến ngày đóng qua ERS, tính và thu phí thủ công trước khi đóng TK, sau đó gửi email tới CNTT@vietinbank.vn để dừng thu phí tránh nợ đọng.",
+        "Thẩm quyền miễn/giảm: GĐ CN duyệt miễn 100% với KHUT, tối đa 50% với nhóm khác (tuy nhiên trên phần mềm TPTL chỉ hỗ trợ Waive fee toàn phần theo ngày bắt đầu–kết thúc hoặc CN thu hộ, chưa hỗ trợ giảm % trên hệ thống)."
+      ],
+      "owner": "GDV Quầy / P.NHS / CNTT"
+    },
+    {
+      "id": "faq-teller-sth",
+      "category": "VTB Teller & Định danh Sinh trắc học",
+      "question": "Quy định xử lý đối với KH dùng Hộ chiếu, Thẻ căn cước mới, người ở nước ngoài và người được ủy quyền?",
+      "answer": "VTB Teller hiện chỉ xác thực Chủ tài khoản cá nhân đủ 15 tuổi trở lên (chưa áp dụng cho người được ủy quyền/người giám hộ). Các GTTT hết hạn đều không được xác thực.",
+      "keyPoints": [
+        "KH Việt Nam dùng Hộ chiếu: Hướng dẫn đổi GTTT sang CCCD/Thẻ căn cước còn hạn để thu thập STH nếu cần hạn mức cao (không thu STH qua VTB Teller cho hộ chiếu của người VN).",
+        "KH nước ngoài dùng Hộ chiếu gắn chip bị lỗi chip: Chọn luồng Giấy tờ thường 'CMND/CCCD/Hộ chiếu' -> chọn 'Hộ chiếu' (không chọn luồng Hộ chiếu gắn chip).",
+        "KH VN đang ở nước ngoài: Có CCCD gắn chip thì tự xác thực qua iPay (tích xanh); dùng CMND/CCCD không chip thì phải đến điểm giao dịch để được tích vàng.",
+        "Lưu trữ hồ sơ: Sau khi xác thực trên VTB Teller, GTTT tự động lưu trên hệ thống CPM — Chi nhánh KHÔNG phải lưu bản sao giấy GTTT trong tập hồ sơ mở TK (chỉ cho KH ký mẫu biểu đồng ý thu thập STH)."
+      ],
+      "owner": "GDV & KSV tại Quầy"
+    },
+    {
+      "id": "faq-fx-transfer",
+      "category": "Chuyển tiền Ngoại tệ trên iPay",
+      "question": "Quy định chứng từ chuyển tiền ngoại tệ và đối tượng người nước ngoài cư trú?",
+      "answer": "Theo quy định, mọi chứng từ đính kèm khi chuyển tiền ngoại tệ trên iPay (Passport, Visa, giấy báo học phí...) đều BẮT BUỘC phải là ảnh chụp từ bản gốc (không chấp nhận chụp từ bản photo không sao y).",
+      "keyPoints": [
+        "KHCN là người nước ngoài thuộc đối tượng cư trú chuyển thu nhập hợp pháp ra nước ngoài: Được phép thực hiện trên iPay bằng cách chọn mục đích duy nhất là 'Người nước ngoài Chuyển tiền ngoại tệ ra nước ngoài'.",
+        "Trường hợp điện chuyển về GDV CN xử lý thủ công bị trống phần mục đích: GDV liên hệ KH và căn cứ hồ sơ KH nộp để chọn mục đích 'Chuyển thu nhập' và xử lý lệnh bình thường."
+      ],
+      "owner": "GDV Ngoại hối / Thanh toán quốc tế"
+    },
+    {
+      "id": "faq-digigold",
+      "category": "digiGOLD – Mua bán vàng trên iPay",
+      "question": "Thời gian giao dịch, cách đặt lịch nhận vàng và liên hệ hỗ trợ digiGOLD?",
+      "answer": "digiGOLD cho phép KH cá nhân người Việt Nam mua/bán vàng nhẫn (VGJ, SJC từ 0.5 chỉ) và vàng miếng SJC trên iPay Mobile (mục Tiết kiệm & đầu tư -> Mua bán vàng) trong khung giờ 9h00–11h30 và 13h30–16h00 các ngày làm việc trong tuần.",
+      "keyPoints": [
+        "Với vàng miếng SJC: Sau khi thanh toán tiền, KH BẮT BUỘC thực hiện tiếp bước xác nhận thời gian và địa điểm nhận vàng để tránh giao dịch bị hủy.",
+        "Khi đến nhận vàng tại VGJ (Hà Nội: 114 Mai Hắc Đế, 79-81 Phố Huế; TP.HCM: 93-95 Hàm Nghi; Đà Nẵng: 305 Lê Duẩn - chỉ vàng nhẫn): Mang GTTT + Mã nhận vàng + cung cấp mã OTP SMS tại quầy.",
+        "Quá hẹn không đến nhận vàng: Liên hệ VietinBank Gold & Jewellery qua số 02439388679 / 0986689922 hoặc email Digigold@vietinbankgold.vn."
+      ],
+      "owner": "VietinBank Gold & Jewellery (VGJ)"
+    },
+    {
+      "id": "faq-savings-inherit",
+      "category": "Gửi tiết kiệm & Tín dụng Online",
+      "question": "Thủ tục tất toán sổ tiết kiệm online khi KH qua đời hoặc khi sổ đã duy trì biên độ lãi suất tại quầy?",
+      "answer": "1) Nếu KH qua đời: Việc chi trả thực hiện tại quầy theo hình thức thừa kế như sổ tiết kiệm truyền thống (CN hướng dẫn người nhà ra văn phòng công chứng làm văn bản phân chia di sản, sau đó CN tất toán TK online cho người được thừa kế). 2) Nếu sổ đã được duy trì biên độ lãi suất tại quầy: Hệ thống đã chuyển sang loại sản phẩm tại quầy nên KH phải ra quầy để tất toán.",
+      "keyPoints": [
+        "Lưu ý quy định 1 SĐT chỉ gắn 1 iPay: Nếu chủ Hộ kinh doanh đã có iPay cá nhân và chỉ có 1 SĐT chính chủ, theo CV8735 Quản lý tuân thủ, có thể tạm thời dùng SĐT đứng tên người thân (chứng minh được mối quan hệ + cam kết bảo mật) sau khi xác minh SĐT chính chủ."
+      ],
+      "owner": "GDV Quầy & Quản lý tuân thủ"
+    }
+  ],
+  "portalLinks": [
+    {
+      "id": "link-vietinbank-home",
+      "title": "Trang chủ chính thức VietinBank",
+      "description": "Cổng thông tin chính thức của Ngân hàng TMCP Công Thương Việt Nam: truy cập iPay Web, eFAST, biểu phí, lãi suất và thông báo mới nhất.",
+      "url": "https://www.vietinbank.vn/",
+      "category": "official",
+      "ctaLabel": "Mở vietinbank.vn"
+    },
+    {
+      "id": "link-accessibility-guide",
+      "title": "Hướng dẫn tắt quyền Trợ năng (Accessibility) Android",
+      "description": "Trang hướng dẫn chính thức của VietinBank theo từng dòng máy (Samsung, Oppo, Xiaomi, Vivo...) giúp xử lý lỗi khóa iPay / không nâng được hạn mức FacePay.",
+      "url": "https://www.vietinbank.vn/khaixuandonloc/compability-guide/pages/hd-accessibility/index.html",
+      "category": "support-tool",
+      "ctaLabel": "Xem hướng dẫn Android"
+    },
+    {
+      "id": "link-vbi-lookup",
+      "title": "Cổng tra cứu Hợp đồng Bảo hiểm VBI",
+      "description": "Tra cứu giấy chứng nhận bảo hiểm điện tử Cyber Risk và Bảo hiểm hóa đơn tiền điện khi khách hàng cần kiểm tra thông tin hợp đồng.",
+      "url": "https://myvbi.vn/tra-cuu",
+      "category": "support-tool",
+      "ctaLabel": "Tra cứu VBI"
+    },
+    {
+      "id": "link-digigold",
+      "title": "Cổng thông tin VietinBank Gold & Jewellery",
+      "description": "Thông tin điểm giao dịch nhận vàng digiGOLD và quy định mua bán vàng miếng SJC / vàng nhẫn.",
+      "url": "https://www.vietinbankgold.vn/",
+      "category": "support-tool",
+      "ctaLabel": "Mở vietinbankgold.vn"
+    },
+    {
+      "id": "doc-pdf-1",
+      "title": "Tài liệu gốc: Tổng hợp cách xử lý các lỗi iPay VietinBank",
+      "description": "Bản tổng hợp 7 nhóm lỗi iPay phổ biến từ ảnh chụp màn hình và 6 mẫu tư vấn ngắn chuẩn dành cho cán bộ.",
+      "url": "/assets/aistudio/Tong_hop_cach_xu_ly_loi_iPay_VietinBank_cap_nhat__db89480e_a20e0fe3.pdf",
+      "category": "document",
+      "ctaLabel": "Xem PDF gốc"
+    },
+    {
+      "id": "doc-pdf-2",
+      "title": "Tài liệu gốc: Bộ Q&A Nghiệp vụ iPay, eKYC, STH, Thấu chi & Giải ngân",
+      "description": "Tài liệu Q&A chi tiết (107 trang) gồm Cyber Risk, Alias, eKYC, SMS BSDS, Phụ lục mã lỗi eKYC, VTB Teller, BTS và VCOMS.",
+      "url": "/assets/aistudio/Q_va_aA_c78eb7c8.pdf",
+      "category": "document",
+      "ctaLabel": "Xem Q&A PDF"
+    }
+  ],
+  "emailTemplates": [
+    {
+      "id": "tpl-facepay-limit",
+      "title": "Đề nghị nâng hạn mức số tiền tối thiểu cần quét FacePay (Bất khả kháng)",
+      "recipient": "CNTT@vietinbank.vn hoặc Tạo ticket BSS mới",
+      "subject": "Đề nghị hỗ trợ KH [Họ tên KH] nâng hạn mức số tiền cần xác thực Facepay",
+      "whenToUse": "Trường hợp bất khả kháng khách hàng không thể quét khuôn mặt FacePay và đã xác thực tại Quầy, đã tắt hết phần mềm Trợ năng.",
+      "body": "Kính gửi Trung tâm CNTT,\n\nChi nhánh đã xác thực thông tin, yêu cầu của khách hàng và xác nhận KH đã rà soát xóa/tắt toàn bộ phần mềm Trợ năng (Accessibility) trong Cài đặt điện thoại. Đề nghị hỗ trợ KH nâng hạn mức số tiền cần xác thực FacePay với thông tin sau:\n- Họ tên KH: [Điền họ tên]\n- Số CMND/CCCD/Hộ chiếu: [Điền số giấy tờ]\n- Số thẻ/Số tài khoản: [Điền STK]\n- Số điện thoại liên lạc: [Điền SĐT]\n- Lý do không đăng ký được STH khuôn mặt: [Nêu lý do cụ thể]\n- Hạn mức đăng ký đề nghị: [Điền hạn mức]\n- Điện thoại KH đang sử dụng: [VD: iPhone / Samsung / Oppo...]\n\nTrân trọng."
+    },
+    {
+      "id": "tpl-aml-ekyc",
+      "title": "Đề nghị hỗ trợ gỡ cảnh báo AML đối với khách hàng eKYC iPay",
+      "recipient": "cntl@vietinbank.vn / cntt@vietinbank.vn",
+      "subject": "hỗ trợ gỡ cảnh báo AML đối với khách hàng eKYC iPay",
+      "whenToUse": "Sau khi CN đã tra cứu hệ thống AML, in kết quả rà soát có KSV ký duyệt lưu hồ sơ và gỡ hạn chế ghi nợ/có tài khoản (mã 006, 007, 015).",
+      "body": "Kính gửi Bộ phận Hỗ trợ,\n\nChi nhánh đã thực hiện rà soát khách hàng trên hệ thống AML (kết quả không thuộc danh sách đen/cảnh báo, đã in và KSV ký duyệt lưu hồ sơ) đồng thời đã gỡ hạn chế ghi nợ/ghi có tài khoản.\nKính đề nghị hỗ trợ gỡ cảnh báo AML đối với khách hàng mở tài khoản eKYC iPay:\n- Họ tên KH: [Điền họ tên]\n- Số CIF: [Điền CIF]\n- Số CCCD/CMND: [Điền số giấy tờ]\n- Số tài khoản: [Điền STK]\n\nTrân trọng."
+    },
+    {
+      "id": "tpl-sms-stop",
+      "title": "Đề nghị dừng thu phí SMS BSDS của tài khoản đã đóng giữa kỳ",
+      "recipient": "CNTT@vietinbank.vn",
+      "subject": "Đề nghị dừng thu phí SMS BSDS của TK đã đóng - [Mã CN]",
+      "whenToUse": "Sau khi GDV tính số SMS trên ERS và thu phí thủ công tại Quầy khi khách hàng đóng tài khoản giữa kỳ.",
+      "body": "Kính gửi Trung tâm CNTT,\n\nCN [Tên/Mã CN] đã thực hiện thu phí SMS BSDS thủ công của Khách hàng:\n- Họ tên: [Họ tên KH]\n- CIF: [Số CIF]\n- Số tài khoản đã đóng: [Số tài khoản]\n- SĐT: [Số điện thoại]\n\nKính đề nghị TT CNTT hỗ trợ dừng thu phí của TK đã đóng để tránh phát sinh nợ đọng.\n\nTrân trọng."
+    },
+    {
+      "id": "tpl-vcoms-error",
+      "title": "Đề nghị ITD xóa mã hồ sơ giải ngân online lỗi trên VCOMS (Trạng thái E)",
+      "recipient": "CNTT@vietinbank.vn",
+      "subject": "Đề nghị xóa mã hồ sơ VCOMS bị lỗi trạng thái E - CIF [Số CIF]",
+      "whenToUse": "Giao dịch giải ngân online trạng thái E (không phát sinh dư nợ), CB QHKH đã đóng TK vay chi tiết trên TPSS nhưng mã hồ sơ đã sinh trên VCOMS.",
+      "body": "Kính gửi ITD / Trung tâm CNTT,\n\nKhách hàng thực hiện giải ngân online qua iPay phát sinh trạng thái E (Error - không phát sinh dư nợ). CB QHKH đã kiểm tra và thực hiện đóng TK vay chi tiết trên hệ thống TPSS.\nĐề nghị ITD hỗ trợ xóa mã hồ sơ trên VCOMS để khách hàng thực hiện yêu cầu giải ngân mới (đính kèm ảnh chụp bằng chứng TK vay online lỗi).\n- Họ tên KH / CIF: [Điền thông tin]\n- Mã hồ sơ VCOMS: [Điền mã hồ sơ]\n\nTrân trọng."
+    }
+  ],
+  "contacts": [
+    { "id": "c-hotline", "name": "Tổng đài Hỗ trợ Khách hàng VietinBank (24/7)", "scope": "Tiếp nhận tra soát, hỗ trợ iPay, eFAST, chặn/mở khóa và hoàn tiền VBI", "contact": "1900 558 868 · contact@vietinbank.vn", "channelType": "Hotline & Email chung" },
+    { "id": "c-cntt", "name": "Trung tâm CNTT / ITD (Qua BSS hoặc Email)", "scope": "Lỗi hệ thống 500, Can't bind request, đồng bộ Teller-iPay, xóa mã VCOMS, dừng phí SMS, hạn mức FacePay", "contact": "cntt@vietinbank.vn · Cổng BSS nội bộ", "channelType": "Hỗ trợ kỹ thuật nội bộ" },
+    { "id": "c-aml", "name": "Đầu mối hỗ trợ gỡ cảnh báo AML eKYC", "scope": "Hỗ trợ gỡ cảnh báo AML cho khách hàng mở TK qua eKYC (sau khi CN đã kiểm tra & KSV duyệt)", "contact": "cntl@vietinbank.vn", "channelType": "Tuân thủ & eKYC" },
+    { "id": "c-nhs-vbi", "name": "Phòng Phát triển SP Ngân hàng số (KBL) — VBI", "scope": "Đầu mối nghiệp vụ Bảo hiểm Cyber Risk & Bảo hiểm hóa đơn VBI trên iPay", "contact": "huyenht6@vietinbank.vn", "channelType": "Đầu mối sản phẩm" },
+    { "id": "c-digigold", "name": "VietinBank Gold & Jewellery (VGJ)", "scope": "Hỗ trợ đặt lịch, quá hạn nhận vàng và giao dịch digiGOLD", "contact": "02439388679 · 0986689922 · Digigold@vietinbankgold.vn", "channelType": "Công ty Vàng bạc Đá quý" }
+  ]
+}
